@@ -1,0 +1,59 @@
+
+{
+  "node": {
+    "id": "N1",
+    "x": 0.00,
+    "y": 0.00,
+    "z": 0.00,
+    "type": "priority",
+    "tlType": "static",
+    "radius": 1.5,
+    "enum": {
+      "type": ["priority", "traffic_light", "right_before_left", "left_before_right", "unregulated", "priority_stop", "traffic_light_unregulated", "allway_stop", "rail_signal", "zipper", "traffic_light_right_on_red", "rail_crossing"],
+      "tlType": ["static", "actuated", "delay_based"]
+    }
+  },
+  "edge": {
+    "id": "E1",
+    "from": "N1",
+    "to": "N2",
+    "type": "highway",
+    "types": {
+      "id": "highway",
+      "allow": "pedestrian bicycle",
+      "disallow": "pedestrian bicycle",
+      "discard": false,
+      "numlanes": 2,
+      "oneway": true,
+      "priority": 1,
+      "speed": 50.00,
+      "sidewalkWidth sidewalk": -1
+    },
+    "numLanes": 2,
+    "speed": 50.00,
+    "priority": 1,
+    "length": 10.00,
+    "allow": "pedestrian bicycle",
+    "disallow": "pedestrian bicycle",
+    "width": 3.00,
+    "name": "E1",
+    "lane": {
+      "index": 1,
+      "allow": "pedestrian bicycle",
+      "disallow": "pedestrian bicycle",
+      "speed": 50.00,
+      "width": 3.00
+    }
+  },
+  "connection": {
+    "from": "N1",
+    "to": "E1",
+    "fromLane": 1,
+    "toLane": 2,
+    "allow": "pedestrian bicycle",
+    "disallow": "pedestrian bicycle",
+    "speed": 50.00,
+    "pass": false,
+    "keepClear": true
+  }
+}
