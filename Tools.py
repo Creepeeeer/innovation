@@ -46,9 +46,10 @@ def add_net_file(config_file_path, net_file_value):
 
 def generate_node(id, x=0, y=0, type='priority',file='try.net.xml'):
     # basepath 需要修改
-    base_path = "D:/python_code/LangChainAgain/test"
+    base_path = "./Config/"
     # .net.xml的路径
     net_path = os.path.join(base_path, file)
+    net_path=r'Config\try.net.xml'
     #确保文件存在,不存在则创建,并写入net标签
     if not os.path.exists(net_path):
         with open(net_path, 'w') as f:
@@ -80,7 +81,7 @@ def generate_node(id, x=0, y=0, type='priority',file='try.net.xml'):
 
     logging.info("node generated.")
 
-    config_file_path = r'D:/python_code/LangChainAgain/test/try.sumocfg'
+    config_file_path = r'Config\try.net.xml'
     net_file_value = 'try.net.xml'
     add_net_file(config_file_path, net_file_value)
     return "node generated successfully."
@@ -89,9 +90,11 @@ def generate_node(id, x=0, y=0, type='priority',file='try.net.xml'):
 
 def generate_edge(id, from_node, to_node, file='try.net.xml'):
     # basepath 需要修改
-    base_path = "D:/python_code/LangChainAgain/test"
+    base_path = "./Config/"
     # .net.xml的路径
     net_path = os.path.join(base_path, file)
+
+    net_path="Config\\try.net.xml"
     #确保文件存在,不存在则创建,并写入net标签
     if not os.path.exists(net_path):
         with open(net_path, 'w') as f:
@@ -121,7 +124,7 @@ def generate_edge(id, from_node, to_node, file='try.net.xml'):
 
     logging.info("edge generated.")
 
-    config_file_path = r'D:/python_code/LangChainAgain/test/try.sumocfg'
+    config_file_path = r'./Config/try.sumocfg'
     net_file_value = 'try.net.xml'
     add_net_file(config_file_path, net_file_value)
     return "edge generated successfully."
