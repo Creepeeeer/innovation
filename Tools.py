@@ -18,6 +18,9 @@ def WriteJson_1(ins):
 
 
 def add_net_file(config_file_path, net_file_value):
+    #将net_file_value与sumocfg文件的共同根目录删除
+    net_file_value = net_file_value.split('/')[-1]
+
     # 解析 .sumocfg 文件
     tree = ET.parse(config_file_path)
     root = tree.getroot()
@@ -44,95 +47,96 @@ def add_net_file(config_file_path, net_file_value):
 #作用是在sumocfg文件中添加net文件
 
 
-def generate_node(id, x=0, y=0, type='priority',file='try.net.xml'):
-    # basepath 需要修改
-    base_path = "./Config/"
-    # .net.xml的路径
-    net_path = os.path.join(base_path, file)
-    net_path=r'Config\try.net.xml'
-    #确保文件存在,不存在则创建,并写入net标签
-    if not os.path.exists(net_path):
-        with open(net_path, 'w') as f:
-            f.write('<net>\n</net>')
+def generate_node(id, x=0, y=0, type='priority',file='test/try.nod.xml'):
+    #确保文件存在,不存在则创建,并写入<nodes>标签
+    if not os.path.exists(file):
+        with open(file, 'w') as f:
+            f.write('<nodes>\n</nodes>')
             pass
 
-    logging.info("Generating node...")
+    logging.info('Generating node {}'.format(id))
 
-    tree = ET.parse(net_path)
+    tree = ET.parse(file)
     root = tree.getroot()
 
+    #确保root是<nodes>标签
+    if root.tag != 'nodes':
+        root = ET.Element('nodes')
 
-    # 确保 <nodes>标签存在
-    nodes_element = root.find('nodes')
-    if nodes_element is None:
-        nodes_element = ET.SubElement(root, 'nodes')
-
-    # 生成node
-    node_element = ET.SubElement(nodes_element, 'node')
+    #生成node
+    node_element = ET.SubElement(root, 'node')
     node_element.set('id', id)
     node_element.set('x', x)
     node_element.set('y', y)
     node_element.set('type', type)
 
-    # 写入修改后的 XML 到新文件中（或者覆盖原文件）
-    output_file_path = net_path
-    with open(output_file_path, 'wb') as f:  # 使用 'wb' 模式打开文件
+    #写入修改后的XML到新文件中（或者覆盖原文件）
+    output_file_path = file
+    with open(output_file_path, 'wb') as f:
         tree.write(f, encoding='utf-8', xml_declaration=True)
 
-    logging.info("node generated.")
+    logging.info('Node generated.')
+    return "Node generated successfully."
 
-    config_file_path = r'Config\try.net.xml'
-    net_file_value = 'try.net.xml'
-    add_net_file(config_file_path, net_file_value)
-    return "node generated successfully."
-#GENERATE_NODE函数参数id是节点的id，x是节点的x坐标，y是节点的y坐标，type是节点的类型，file是net文件名称
-#作用是在net文件中生成一个节点
+#GENERATE_NODE 参数id是节点名称，x和y是坐标，type是节点类型，file是节点文件地址
+#作用是在节点文件中生成节点
 
-def generate_edge(id, from_node, to_node, file='try.net.xml'):
-    # basepath 需要修改
-    base_path = "./Config/"
-    # .net.xml的路径
-    net_path = os.path.join(base_path, file)
-
-    net_path="Config\\try.net.xml"
-    #确保文件存在,不存在则创建,并写入net标签
-    if not os.path.exists(net_path):
-        with open(net_path, 'w') as f:
-            f.write('<net>\n</net>')
+def generate_edge(id, from_node, to_node, file='test/try.edg.xml'):
+    #确保文件存在,不存在则创建,并写入<edges>标签
+    if not os.path.exists(file):
+        with open(file, 'w') as f:
+            f.write('<edges>\n</edges>')
             pass
 
-    logging.info("Generating edge...")
+    logging.info('Generating edge {}'.format(id))
 
-    tree = ET.parse(net_path)
+    tree = ET.parse(file)
     root = tree.getroot()
 
-    # 确保 <edges>标签存在
-    edges_element = root.find('edges')
-    if edges_element is None:
-        edges_element = ET.SubElement(root, 'edges')
+    #确保root是<edges>标签
+    if root.tag != 'edges':
+        root = ET.Element('edges')
 
-    # 生成edge
-    edge_element = ET.SubElement(edges_element, 'edge')
+    #生成edge
+    edge_element = ET.SubElement(root, 'edge')
     edge_element.set('id', id)
     edge_element.set('from', from_node)
     edge_element.set('to', to_node)
 
-    # 写入修改后的 XML 到新文件中（或者覆盖原文件）
-    output_file_path = net_path
-    with open(output_file_path, 'wb') as f:  # 使用 'wb' 模式打开文件
+    #写入修改后的XML到新文件中（或者覆盖原文件）
+    output_file_path = file
+    with open(output_file_path, 'wb') as f:
         tree.write(f, encoding='utf-8', xml_declaration=True)
 
-    logging.info("edge generated.")
+    logging.info('Edge generated.')
+    return "Edge generated successfully."
 
-    config_file_path = r'./Config/try.sumocfg'
-    net_file_value = 'try.net.xml'
-    add_net_file(config_file_path, net_file_value)
-    return "edge generated successfully."
-#GENERATE_EDGE函数参数id是边的id，from_node是边的起始节点，to_node是边的终止节点，file是net文件名称
-#作用是在net文件链接两个点生成一条边
+#GENERATE_EDGE 参数id是边名称，from_node是起点，to_node是终点，file是边文件地址
+#作用是在边文件中生成边
+
+def generate_net(output_file='test/try.net.xml',node_files='none',edge_files='none',connection_files='none',type_files='none'):
+    #对每个不是none的文件使用netconvert像os.system('netconvert --node-files=net.nod.xml --edge-files=net.edg.xml --output-file=map.net.xml')转换
+    command='netconvert'
+    if node_files!='none':
+        command+=' --node-files='+node_files
+    if edge_files!='none':
+        command+=' --edge-files='+edge_files
+    if connection_files!='none':
+        command+=' --connection-files='+connection_files
+    if type_files!='none':
+        command+=' --type-files='+type_files
+    command+=' --output-file='+output_file
+    os.system(command)
+    logging.info('Net generated.')
+    add_net_file('test/try.sumocfg',output_file)
+    return "Net generated successfully."
+#GENERATE_NET 参数output_file是生成的net文件地址，node_files是节点文件地址，edge_files是边文件地址，connection_files是连接文件地址，type_files是类型文件地址
+#作用是生成net文件，并在sumocfg文件中添加net文件
+
 
 if __name__ == '__main__':
     generate_node('node1', '0', '0')
     generate_node('node2', '100', '0')
     generate_edge('edge1', 'node1', 'node2')
+    generate_net('test/try.net.xml', 'test/try.nod.xml', 'test/try.edg.xml')
     print("done")
