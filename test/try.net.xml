@@ -1,0 +1,3 @@
+<?xml version='1.0' encoding='utf-8'?>
+<net>
+<nodes><node id="node1" x="0" y="0" type="priority" /><node id="node2" x="100" y="0" type="priority" /></nodes><edges><edge id="edge1" from="node1" to="node2" /></edges></net>
