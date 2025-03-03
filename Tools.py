@@ -78,8 +78,7 @@ def generate_node(id, x=0, y=0, type='priority',file='test/try.nod.xml'):
     logging.info('Node generated.')
     return "Node generated successfully."
 
-#GENERATE_NODE 参数id是节点名称，x和y是坐标，type是节点类型，file是节点文件地址
-#作用是在节点文件中生成节点
+GENERATE_NODE =""" 参数id是节点名称，x和y是坐标，type是节点类型，file是节点文件地址.作用是在节点文件中生成节点"""
 
 def generate_edge(id, from_node, to_node, file='test/try.edg.xml'):
     #确保文件存在,不存在则创建,并写入<edges>标签

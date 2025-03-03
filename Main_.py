@@ -1,7 +1,7 @@
 
 from langchain_core.tools import Tool
 from langchain_openai import ChatOpenAI
-
+import LLms
 from Tools import ReadJson_1
 
 chat = ChatOpenAI(
@@ -63,10 +63,10 @@ agent = initialize_agent(
     verbose=True
 )
 import os;
-
+inp = LLms.InputModel(tools)
 
 
 while True:
     ins=str(input("请输入您的指令："))
-    ans= agent.invoke(ins)
+    inp.Invoke(ins)
 
