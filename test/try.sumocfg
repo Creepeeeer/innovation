@@ -4,6 +4,6 @@
 
     <time>
         <begin value="0" />
-        <end value="120" />
+        <end value="1200" />
     </time>
 <input><net-file value="try.net.xml" /></input></configuration>
