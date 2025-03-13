@@ -20,8 +20,20 @@ import Tools
 
 
 template = """
-你是一个聊天模型。当用户输入关于sumo的指令时，请考虑使用相应的工具。且使用中文回答
-注意：在调用工具函数时一定先看工具的描述，决定参数如何传递，以免出现错误，请把参数分开填入函数，不要一整句直接填入
+你需要从用户的输入中提取sumo构建的信息，接下来是一些你需要必须要知道的信息
+你在进行工具函数调用时需要严格阅读工具函数的描述，以确保你的输入是正确的，否则可能会导致错误
+一定要根据工具函数的描述进行参数的传入
+
+SUMO构建一条道路需要二个步骤
+1. 生成节点 ，两个节点作为道路的两端，节点的xml格式是```<node id="" x="" y="" type="" />```node id是节点的id，是唯一的标识，你需要记住你生成的每个节点的id，以方便你进行下一步
+x和y是节点的坐标，type是节点的类型，你可以自己定义节点的类型，也可以使用默认的类型，一个节点就需要用这种标签包裹
+2  生成边，边的xml格式是```<edge id="" from="" to="" numLanes="" speed="" /> ```edge id是车道的唯一标识，from是边的起始节点的id，to是边的终止节点的id，numLanes是车道的数量，speed是车道的速度
+注意，生成边是单向的，若想生成双向的边，需要生成两条边，一条是from到to，另一条是to到from
+
+你会拥有完成这些任务的工具函数，你需要根据工具函数的描述，传入正确的参数，以完成你的任务
+你需要从用户的输入中提取sumo构建的信息，自己定义出对应的变量id，如果用户没有提到更具体的信息，如节点的坐标，具体边两端节点
+你需要自己定义这些值以保证可以生成正确的道路
+
 """
 
 tools=[]
@@ -55,30 +67,28 @@ WriteJson_1_tool= Tool.from_function(func=Tools.WriteJson_1,name='写入json文�
 
 add_net_file_tool= Tool.from_function(func=Tools.add_net_file,name='添加net文件',description=Tools.ADD_NET_FILES)
 
-generate_node_tool= Tool.from_function(func=Tools.generate_node,name='生成节点',description=Tools.ADD_NET_FILES)
+generate_node_tool= Tool.from_function(func=Tools.generate_node,name='生成节点',description=Tools.GENERATE_NODE)
 
-generate_edge_tool= Tool.from_function(func=generate_edge,name='生成边',description=Tools.ADD_NET_FILES)
+generate_edge_tool= Tool.from_function(func=generate_edge,name='生成边',description=Tools.GENERATE_EDGE)
 
-generate_connection_tool= Tool.from_function(func=generate_connection,name='生成连接',description=Tools.ADD_NET_FILES)
+generate_connection_tool= Tool.from_function(func=generate_connection,name='生成连接',description=Tools.GENERATE_CONNECTION)
 
-generate_net_tool= Tool.from_function(func=generate_net,name='生成net文件',description=Tools.ADD_NET_FILES)
+generate_net_tool= Tool.from_function(func=generate_net,name='生成net文件',description=Tools.GENERATE_NET)
 
-add_route_file_tool= Tool.from_function(func=add_route_file,name='添加route文件',description=Tools.ADD_NET_FILES)
+add_route_file_tool= Tool.from_function(func=add_route_file,name='添加route文件',description=Tools.ADD_ROUTE_FILES)
 
-generate_route_tool= Tool.from_function(func=generate_route,name='生成route文件',description=Tools.ADD_NET_FILES)
+generate_route_tool= Tool.from_function(func=generate_route,name='生成route文件',description=Tools.GENERATE_ROUTE)
 
-generate_vehicle_tool= Tool.from_function(func=Tools.generate_vehicle,name='生成vehicle文件',description=Tools.ADD_NET_FILES)
-
-
+generate_vehicle_tool= Tool.from_function(func=Tools.generate_vehicle,name='生成vehicle文件',description=Tools.GENERATE_VEHICLE)
 
 
 
 
 
 
-# tools.append(sumo_gen_e1_tool)
-# tools.append(ReadJson_1_tool)
-# tools.append(WriteJson_1_tool)
+
+
+
 tools.append(add_net_file_tool)
 tools.append(generate_node_tool)
 tools.append(generate_edge_tool)
