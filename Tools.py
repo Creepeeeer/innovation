@@ -437,6 +437,7 @@ if __name__ == '__main__':
     generate_node('node3', '0', '100')
     generate_node('node4', '-100', '0')
     generate_node('node5', '0', '-100')
+
     generate_edge('edge1', 'node1', 'node2','2')
     generate_edge('edge2', 'node1', 'node3','2')
     generate_edge('edge3', 'node1', 'node4','2')
