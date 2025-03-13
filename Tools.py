@@ -53,6 +53,10 @@ def generate_node(id, x=0, y=0, type='priority',file='test/try.nod.xml'):
             f.write('<nodes>\n</nodes>')
             pass
 
+    inputs=id.split(',')
+    id=inputs[0]
+    x=inputs[1]
+    y=inputs[2]
     logging.info('Generating node {}'.format(id))
 
     tree = ET.parse(file)
@@ -77,7 +81,8 @@ def generate_node(id, x=0, y=0, type='priority',file='test/try.nod.xml'):
     logging.info('Node generated.')
     return "Node generated successfully."
 
-GENERATE_NODE='''参数id是节点名称，x和y是坐标，type是节点类型，file是节点文件地址,作用是在节点文件中生成节点，请把参数分开填入，不要把参数当作一句话填入'''
+GENERATE_NODE='''参数id是节点名称，x和y是坐标，type是节点类型，file是节点文件地址,作用是在节点文件中生成节点，请把参数分开填入，不要把参数当作一句话填入,你需要传入三个三个参数
+第一个是节点的名称，第二个是节点的x坐标，第三个是节点的y坐标，第四个是节点的类型，你需要根据你的需求来定义节点的类型,注意你需要分开传入三个参数否则会报错'''
 
 def generate_edge(id, from_node, to_node, line_num ,speed='13.9', file='test/try.edg.xml'):
     #确保文件存在,不存在则创建,并写入<edges>标签

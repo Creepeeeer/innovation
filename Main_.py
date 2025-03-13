@@ -1,14 +1,23 @@
-
+from langchain_community.chat_models import ChatZhipuAI
 from langchain_core.tools import Tool
 from langchain_openai import ChatOpenAI
 
 from Tools import ReadJson_1, generate_edge, generate_connection, generate_net, add_route_file, generate_route
 
-chat = ChatOpenAI(
-    model='deepseek-chat',
-    openai_api_key="sk-585be5c642e74ca0b11d9e6547a1084d",
-    openai_api_base='https://api.deepseek.com',
-    max_tokens=1024
+# chat = ChatOpenAI(
+#     model='deepseek-chat',
+#     openai_api_key="sk-585be5c642e74ca0b11d9e6547a1084d",
+#     openai_api_base='https://api.deepseek.com',
+#     max_tokens=1024
+# )
+
+
+# 填写您自己的APIKey
+ZHIPUAI_API_KEY = "65e3d5f814094155a144e3500d39bae7.o2yuWZOkiFUH1pd3"
+chat = ChatZhipuAI(
+    temperature=0.1,
+    api_key=ZHIPUAI_API_KEY,
+    model_name="glm-4-plus",
 )
 
 
@@ -33,7 +42,9 @@ x和y是节点的坐标，type是节点的类型，你可以自己定义节点�
 你会拥有完成这些任务的工具函数，你需要根据工具函数的描述，传入正确的参数，以完成你的任务
 你需要从用户的输入中提取sumo构建的信息，自己定义出对应的变量id，如果用户没有提到更具体的信息，如节点的坐标，具体边两端节点
 你需要自己定义这些值以保证可以生成正确的道路
-
+而对于类型的定义，你可以自己定义，也可以使用默认的类型，你可以根据你的需求来定义节点的类型
+你需要保证你传送的参数不含有任何的符号，保证是字母或者数字，否则可能会导致错误
+传递的参数就是按照工具函数的描述来的，你需要根据工具函数的描述来传递参数，不需要带有任何的符号
 """
 
 tools=[]
@@ -109,6 +120,7 @@ import os;
 
 
 while True:
-    ins=str(input("请输入您的指令："))
+    ins="""“我打算设计一个交通仿真场景，模拟一个小型城市区域的交通状况。这个区域有一个主要的十字路口，周围有几个次要路口，路口之间的距离大约在200到400米之间。
+    每个方向的道路都有两条车道，车辆行驶速度大约在每小时30到50公里之间。"""
     ans= agent.invoke(ins)
 
