@@ -77,9 +77,9 @@ def generate_node(id, x=0, y=0, type='priority',file='test/try.nod.xml'):
     logging.info('Node generated.')
     return "Node generated successfully."
 
-GENERATE_NODE='''参数id是节点名称，x和y是坐标，type是节点类型，file是节点文件地址,作用是在节点文件中生成节点'''
+GENERATE_NODE='''参数id是节点名称，x和y是坐标，type是节点类型，file是节点文件地址,作用是在节点文件中生成节点，请把参数分开填入，不要把参数当作一句话填入'''
 
-def generate_edge(id, from_node, to_node, file='test/try.edg.xml'):
+def generate_edge(id, from_node, to_node, line_num ,speed='13.9', file='test/try.edg.xml'):
     #确保文件存在,不存在则创建,并写入<edges>标签
     if not os.path.exists(file):
         with open(file, 'w') as f:
@@ -100,6 +100,8 @@ def generate_edge(id, from_node, to_node, file='test/try.edg.xml'):
     edge_element.set('id', id)
     edge_element.set('from', from_node)
     edge_element.set('to', to_node)
+    edge_element.set('numLanes', line_num)
+    edge_element.set('speed', speed)
 
     #写入修改后的XML到新文件中（或者覆盖原文件）
     output_file_path = file
@@ -225,7 +227,7 @@ def generate_route(id,edges,color='1,1,0',repeat='0',file='test/try.rou.xml'):
 GENERATE_ROUTE='''参数id是路由名称，edges是边名称，color是颜色，repeat是重复次数，file是路由文件地址,作用是在路由文件中生成路由'''
 
 
-def generate_vehicle(id,route,depart='0',color='1,1,0',file='test/try.rou.xml'):
+def generate_vehicle(id,route,type='none', stop='none',depart='0',color='1,1,0', file='test/try.rou.xml'):
     #确保文件存在,不存在则创建,并写入<routes>标签
     if not os.path.exists(file):
         with open(file, 'w') as f:
@@ -248,6 +250,11 @@ def generate_vehicle(id,route,depart='0',color='1,1,0',file='test/try.rou.xml'):
     vehicle_element.set('route', route)
     vehicle_element.set('depart', depart)
     vehicle_element.set('color', color)
+    if(type!='none'):
+        vehicle_element.set('type', type)
+    if(stop!='none'):
+        duration = '20'
+        vehicle_stop=ET.SubElement(vehicle_element, 'stop', attrib={'busStop': stop, 'duration': duration})
 
     #写入修改后的XML到新文件中（或者覆盖原文件）
     output_file_path = file
@@ -260,15 +267,210 @@ def generate_vehicle(id,route,depart='0',color='1,1,0',file='test/try.rou.xml'):
 GENERATE_VEHICLE='''参数id是车辆名称，route是路由名称，depart是出发时间，color是颜色，file是路由文件地址,作用是在路由文件中生成车辆'''
 
 
+def generate_flow(id,from_edge,to_edge,begin='0',end='1000',vehsPerHour='300',file='test/try.rou.xml'):
+    #确保文件存在,不存在则创建,并写入<routes>标签
+    if not os.path.exists(file):
+        with open(file, 'w') as f:
+            f.write('<routes>\n</routes>')
+            add_route_file('test/try.sumocfg',file)
+            pass
+
+    logging.info('Generating flow {}'.format(id))
+
+    tree = ET.parse(file)
+    root = tree.getroot()
+
+    #确保root是<routes>标签
+    if root.tag != 'routes':
+        root = ET.Element('routes')
+
+    #生成flow
+    flow_element = ET.SubElement(root, 'flow')
+    flow_element.set('id', id)
+    flow_element.set('from', from_edge)
+    flow_element.set('to', to_edge)
+    flow_element.set('begin', begin)
+    flow_element.set('end', end)
+    flow_element.set('vehsPerHour', vehsPerHour)
+
+    #写入修改后的XML到新文件中（或者覆盖原文件）
+    output_file_path = file
+    with open(output_file_path, 'wb') as f:
+        tree.write(f, encoding='utf-8', xml_declaration=True)
+
+    logging.info('Flow generated.')
+    return "Flow generated successfully."
+
+GENERATE_FLOW='''参数id是流名称，from_edge是起点边，to_edge是终点边，begin是开始时间，end是结束时间，vehsPerHour是每小时车辆数，file是路由文件地址,作用是在路由文件中生成流'''
+
+def generate_vtype(id,vClass,file='test/try.rou.xml'):
+    #确保文件存在,不存在则创建,并写入<routes>标签
+    if not os.path.exists(file):
+        with open(file, 'w') as f:
+            f.write('<routes>\n</routes>')
+            add_route_file('test/try.sumocfg',file)
+            pass
+
+    logging.info('Generating vtype {}'.format(id))
+
+    tree = ET.parse(file)
+    root = tree.getroot()
+
+    #确保root是<routes>标签
+    if root.tag != 'routes':
+        root = ET.Element('routes')
+
+    #生成vtype
+    vtype_element = ET.SubElement(root, 'vType')
+    vtype_element.set('id', id)
+    vtype_element.set('vClass', vClass)
+
+    #写入修改后的XML到新文件中（或者覆盖原文件）
+    output_file_path = file
+    with open(output_file_path, 'wb') as f:
+        tree.write(f, encoding='utf-8', xml_declaration=True)
+
+    logging.info('Vtype generated.')
+    return "Vtype generated successfully."
+
+GENERATE_FLOW='''参数id是流名称，from_edge是起点边，to_edge是终点边，begin是开始时间，end是结束时间，vehsPerHour是每小时车辆数，file是路由文件地址,作用是在路由文件中生成流'''
+
+def add_add_file(config_file_path, add_file_value):
+    #将add_file_value与sumocfg文件的共同根目录删除
+    add_file_value = add_file_value.split('/')[-1]
+
+    # 解析 .sumocfg 文件
+    tree = ET.parse(config_file_path)
+    root = tree.getroot()
+
+    # 确保 <input> 标签存在
+    input_element = root.find('input')
+    if input_element is None:
+        input_element = ET.SubElement(root, 'input')
+
+    # 查找或创建 <add-files> 标签
+    add_files_element = input_element.find('additional-files')
+    if add_files_element is None:
+        add_files_element = ET.SubElement(input_element, 'additional-files')
+
+    # 设置 <add-files> 标签的值
+    add_files_element.set('value', add_file_value)
+
+    # 写入修改后的 XML 到新文件中（或者覆盖原文件）
+    output_file_path = config_file_path
+    with open(output_file_path, 'wb') as f:  # 使用 'wb' 模式打开文件
+        tree.write(f, encoding='utf-8', xml_declaration=True)
+
+ADD_ADD_FILES='''参数config_file_path是sumocfg文件地址，add_file_value是add文件名称,作用是在sumocfg文件中添加add文件'''
+
+def generate_traffic_light(id, type, offset='0',  file='test/try.add.xml'):
+    #确保文件存在,不存在则创建,并写入<additional>标签
+    if not os.path.exists(file):
+        with open(file, 'w') as f:
+            f.write('<additional>\n</additional>')
+            add_add_file('test/try.sumocfg',file)
+            pass
+
+    logging.info('Generating traffic light {}'.format(id))
+
+    tree = ET.parse(file)
+    root = tree.getroot()
+
+    #确保root是<additional>标签
+    if root.tag != 'additional':
+        root = ET.Element('additional')
+
+    #生成traffic light,标签名为tlLogic，有尾标签</tlLogic>
+    traffic_light_element = ET.SubElement(root, 'tlLogic', attrib={'id': id, 'type': type, 'offset': offset})
+    #设置子标签phase
+    phase_element = ET.SubElement(traffic_light_element, 'phase', attrib={'duration': '31', 'state': 'rrrrGGGGrrrrGGGG'})
+    phase_element = ET.SubElement(traffic_light_element, 'phase', attrib={'duration': '6', 'state': 'yyyyGGGGyyyyGGGG'})
+    phase_element = ET.SubElement(traffic_light_element, 'phase', attrib={'duration': '31', 'state': 'rrrryyyyrrrryyyy'})
+    phase_element = ET.SubElement(traffic_light_element, 'phase', attrib={'duration': '6', 'state': 'GGGGrrrrGGGGrrrr'})
+
+    #写入修改后的XML到新文件中（或者覆盖原文件）
+    output_file_path = file
+    with open(output_file_path, 'wb') as f:
+        tree.write(f, encoding='utf-8', xml_declaration=True)
+
+    logging.info('Traffic light generated.')
+    return "Traffic light generated successfully."
+
+GENERATE_TRAFFIC_LIGHT='''参数id是交通灯名称，type是交通灯类型，offset是偏移量，file是add文件地址,作用是在add文件中生成交通灯'''
+
+def generate_bus_stop(id, edge,startPos, endPos, file='test/try.add.xml'):
+    #确保文件存在,不存在则创建,并写入<additional>标签
+    if not os.path.exists(file):
+        with open(file, 'w') as f:
+            f.write('<additional>\n</additional>')
+            add_add_file('test/try.sumocfg',file)
+            pass
+
+    logging.info('Generating bus stop {}'.format(id))
+
+    tree = ET.parse(file)
+    root = tree.getroot()
+
+    #确保root是<additional>标签
+    if root.tag != 'additional':
+        root = ET.Element('additional')
+
+    #生成bus stop,先获取边上的车道
+    lane = sumolib.net.readNet('test/try.net.xml').getEdge(edge).getLane(0).getID()
+    #生成bus stop
+    bus_stop_element = ET.SubElement(root, 'busStop', attrib={'id': id, 'lane': lane, 'startPos': startPos, 'endPos': endPos})
+
+    #写入修改后的XML到新文件中（或者覆盖原文件）
+    output_file_path = file
+    with open(output_file_path, 'wb') as f:
+        tree.write(f, encoding='utf-8', xml_declaration=True)
+
+    logging.info('Bus stop generated.')
+    return "Bus stop generated successfully."
+
+
+
 
 if __name__ == '__main__':
-    generate_node('node1', '0', '0')
+    generate_node('node1', '0', '0', 'traffic_light')
     generate_node('node2', '100', '0')
     generate_node('node3', '0', '100')
-    generate_edge('edge1', 'node2', 'node1')
-    generate_edge('edge2', 'node1', 'node3')
-    generate_connection('edge1', 'edge2')
+    generate_node('node4', '-100', '0')
+    generate_node('node5', '0', '-100')
+    generate_edge('edge1', 'node1', 'node2','2')
+    generate_edge('edge2', 'node1', 'node3','2')
+    generate_edge('edge3', 'node1', 'node4','2')
+    generate_edge('edge4', 'node1', 'node5','2')
+    generate_edge('edge5', 'node2', 'node1','2')
+    generate_edge('edge6', 'node3', 'node1','2')
+    generate_edge('edge7', 'node4', 'node1','2')
+    generate_edge('edge8', 'node5', 'node1','2')
+
+    generate_connection('edge5', 'edge2')
+    generate_connection('edge5', 'edge3')
+    generate_connection('edge5', 'edge4')
+    generate_connection('edge6', 'edge1')
+    generate_connection('edge6', 'edge3')
+    generate_connection('edge6', 'edge4')
+    generate_connection('edge7', 'edge1')
+    generate_connection('edge7', 'edge2')
+    generate_connection('edge7', 'edge4')
+    generate_connection('edge8', 'edge1')
+    generate_connection('edge8', 'edge2')
+    generate_connection('edge8', 'edge3')
+
     generate_net('test/try.net.xml', 'test/try.nod.xml', 'test/try.edg.xml', 'test/try.con.xml')
-    generate_route('route1', 'edge1 edge2')
-    generate_vehicle('vehicle1', 'route1')
+    generate_route('route1', 'edge5 edge2')
+    generate_route('route2', 'edge5 edge3')
+    generate_route('route3', 'edge5 edge4')
+    generate_route('route4', 'edge8 edge1')
+    generate_vtype('BUS','bus')
+    generate_vehicle('vehicle2', 'route2')
+    generate_vehicle('vehicle3', 'route3')
+    generate_vehicle('vehicle4', 'route4')
+    generate_flow('flow1', 'edge5', 'edge2')
+    generate_flow('flow2', 'edge7', 'edge3')
+    generate_traffic_light('node1', 'static')
+    generate_bus_stop('stop1','edge5','50', '70')
+    generate_vehicle('vehicle1', 'route1', 'BUS','stop1')
     print("done")

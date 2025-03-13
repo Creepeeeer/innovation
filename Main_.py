@@ -1,8 +1,8 @@
 
 from langchain_core.tools import Tool
 from langchain_openai import ChatOpenAI
-import LLms
-from Tools import ReadJson_1
+
+from Tools import ReadJson_1, generate_edge, generate_connection, generate_net, add_route_file, generate_route
 
 chat = ChatOpenAI(
     model='deepseek-chat',
@@ -21,7 +21,7 @@ import Tools
 
 template = """
 你是一个聊天模型。当用户输入关于sumo的指令时，请考虑使用相应的工具。且使用中文回答
-注意：在调用工具函数时一定先看工具的描述，决定参数如何传递，以免出现错误
+注意：在调用工具函数时一定先看工具的描述，决定参数如何传递，以免出现错误，请把参数分开填入函数，不要一整句直接填入
 """
 
 tools=[]
@@ -52,9 +52,41 @@ WriteJson_1_tool= Tool.from_function(func=Tools.WriteJson_1,name='写入json文�
 
 
 """)
-tools.append(sumo_gen_e1_tool)
-tools.append(ReadJson_1_tool)
-tools.append(WriteJson_1_tool)
+
+add_net_file_tool= Tool.from_function(func=Tools.add_net_file,name='添加net文件',description=Tools.ADD_NET_FILES)
+
+generate_node_tool= Tool.from_function(func=Tools.generate_node,name='生成节点',description=Tools.ADD_NET_FILES)
+
+generate_edge_tool= Tool.from_function(func=generate_edge,name='生成边',description=Tools.ADD_NET_FILES)
+
+generate_connection_tool= Tool.from_function(func=generate_connection,name='生成连接',description=Tools.ADD_NET_FILES)
+
+generate_net_tool= Tool.from_function(func=generate_net,name='生成net文件',description=Tools.ADD_NET_FILES)
+
+add_route_file_tool= Tool.from_function(func=add_route_file,name='添加route文件',description=Tools.ADD_NET_FILES)
+
+generate_route_tool= Tool.from_function(func=generate_route,name='生成route文件',description=Tools.ADD_NET_FILES)
+
+generate_vehicle_tool= Tool.from_function(func=Tools.generate_vehicle,name='生成vehicle文件',description=Tools.ADD_NET_FILES)
+
+
+
+
+
+
+
+
+# tools.append(sumo_gen_e1_tool)
+# tools.append(ReadJson_1_tool)
+# tools.append(WriteJson_1_tool)
+tools.append(add_net_file_tool)
+tools.append(generate_node_tool)
+tools.append(generate_edge_tool)
+tools.append(generate_connection_tool)
+tools.append(generate_net_tool)
+tools.append(add_route_file_tool)
+tools.append(generate_route_tool)
+tools.append(generate_vehicle_tool)
 agent = initialize_agent(
 
     tools,
@@ -63,10 +95,10 @@ agent = initialize_agent(
     verbose=True
 )
 import os;
-inp = LLms.InputModel(tools)
+
 
 
 while True:
     ins=str(input("请输入您的指令："))
-    inp.Invoke(ins)
+    ans= agent.invoke(ins)
 
