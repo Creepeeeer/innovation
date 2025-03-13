@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<edges>
+<edge id="'main_to_secondary1'" from=" 'main_intersection'" to=" 'secondary1'" numLanes=" 2" speed="13.9" />
+    <edge id="'secondary1_to_main'" from=" 'secondary1'" to=" 'main_intersection'" numLanes=" 2" speed="13.9" />
+    <edge id="'main_to_secondary2'" from=" 'main_intersection'" to=" 'secondary2'" numLanes=" 2" speed="13.9" />
+    <edge id="'secondary2_to_main'" from=" 'secondary2'" to=" 'main_intersection'" numLanes=" 2" speed="13.9" />
+    <edge id="'main_to_secondary3'" from=" 'main_intersection'" to=" 'secondary3'" numLanes=" 2" speed="13.9" />
+    <edge id="'secondary3_to_main'" from=" 'secondary3'" to=" 'main_intersection'" numLanes=" 2" speed="13.9" />
+    <edge id="'main_to_secondary4'" from=" 'main_intersection'" to=" 'secondary4'" numLanes=" 2" speed="13.9" />
+    <edge id="'secondary4_to_main'" from=" 'secondary4'" to=" 'main_intersection'" numLanes=" 2" speed="13.9" /></edges>

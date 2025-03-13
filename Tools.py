@@ -53,7 +53,8 @@ def generate_node(id, x=0, y=0, type='priority',file='test/try.nod.xml'):
             f.write('<nodes>\n</nodes>')
             pass
 
-    inputs=id.split(',')
+    inputs=id[1:-1]
+    inputs=inputs.split(',')
     id=inputs[0]
     x=inputs[1]
     y=inputs[2]
@@ -84,7 +85,7 @@ def generate_node(id, x=0, y=0, type='priority',file='test/try.nod.xml'):
 GENERATE_NODE='''参数id是节点名称，x和y是坐标，type是节点类型，file是节点文件地址,作用是在节点文件中生成节点，请把参数分开填入，不要把参数当作一句话填入,你需要传入三个三个参数
 第一个是节点的名称，第二个是节点的x坐标，第三个是节点的y坐标，第四个是节点的类型，你需要根据你的需求来定义节点的类型,注意你需要分开传入三个参数否则会报错'''
 
-def generate_edge(id, from_node, to_node, line_num ,speed='13.9', file='test/try.edg.xml'):
+def generate_edge(id, from_node=0, to_node=0, line_num=0 ,speed='13.9', file='test/try.edg.xml'):
     #确保文件存在,不存在则创建,并写入<edges>标签
     if not os.path.exists(file):
         with open(file, 'w') as f:
@@ -99,7 +100,12 @@ def generate_edge(id, from_node, to_node, line_num ,speed='13.9', file='test/try
     #确保root是<edges>标签
     if root.tag != 'edges':
         root = ET.Element('edges')
-
+    inputs=id[1:-1]
+    inputs=inputs.split(',')
+    id=inputs[0]
+    from_node=inputs[1]
+    to_node=inputs[2]
+    line_num=inputs[3]
     #生成edge
     edge_element = ET.SubElement(root, 'edge')
     edge_element.set('id', id)
@@ -116,7 +122,8 @@ def generate_edge(id, from_node, to_node, line_num ,speed='13.9', file='test/try
     logging.info('Edge generated.')
     return "Edge generated successfully."
 
-GENERATE_EDGE='''参数id是边名称，from_node是起点，to_node是终点，file是边文件地址,作用是在边文件中生成边'''
+GENERATE_EDGE='''参数id是边名称，from_node是起点，to_node是终点，file是边文件地址,作用是在边文件中生成边，如果用户没有明确说生成
+单向的道路，你在调用此工具函数时你需要调用两次这个函数，第一次是from到to，第二次是to到from，两次之间交换from和to的值'''
 
 
 def generate_connection(from_edge, to_edge,file='test/try.con.xml'):
