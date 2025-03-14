@@ -4,21 +4,24 @@ from langchain_openai import ChatOpenAI
 
 from Tools import ReadJson_1, generate_edge, generate_connection, generate_net, add_route_file, generate_route
 
-# chat = ChatOpenAI(
-#     model='deepseek-chat',
-#     openai_api_key="sk-585be5c642e74ca0b11d9e6547a1084d",
-#     openai_api_base='https://api.deepseek.com',
-#     max_tokens=1024
-# )
+chat = ChatOpenAI(
+    model='deepseek-chat',
+    openai_api_key="sk-585be5c642e74ca0b11d9e6547a1084d",
+    openai_api_base='https://api.deepseek.com',
+    max_tokens=1024
+)
 
 
 # 填写您自己的APIKey
-ZHIPUAI_API_KEY = "65e3d5f814094155a144e3500d39bae7.o2yuWZOkiFUH1pd3"
-chat = ChatZhipuAI(
-    temperature=0.1,
-    api_key=ZHIPUAI_API_KEY,
-    model_name="glm-4-plus",
-)
+
+
+
+# ZHIPUAI_API_KEY = "65e3d5f814094155a144e3500d39bae7.o2yuWZOkiFUH1pd3"
+# chat = ChatZhipuAI(
+#     temperature=0.01,
+#     api_key=ZHIPUAI_API_KEY,
+#     model_name="glm-4-plus",
+# )
 
 
 from langchain.agents import initialize_agent
@@ -41,12 +44,15 @@ x和y是节点的坐标，type是节点的类型，你可以自己定义节点�
 注意，生成边是单向的，若想生成双向的边，需要生成两条边，一条是from到to，另一条是to到from,所以除非用户明确说生成单向的道路，否则我们一般都是生成
 双向的道路，也就是说你需要对应from to 节点你需要调用两次生成边的函数，一次是from到to，另一次是to到from，两次之间交换from和to的值
 
+注意：禁止混合输出步骤描述和最终答案！
 你会拥有完成这些任务的工具函数，你需要根据工具函数的描述，传入正确的参数，以完成你的任务
 你需要从用户的输入中提取sumo构建的信息，自己定义出对应的变量id，如果用户没有提到更具体的信息，如节点的坐标，具体边两端节点
 你需要自己定义这些值以保证可以生成正确的道路
 而对于类型的定义，你可以自己定义，也可以使用默认的类型，你可以根据你的需求来定义节点的类型
 你需要保证你传送的参数不含有任何的符号，保证是字母或者数字，否则可能会导致错误
 传递的参数就是按照工具函数的描述来的，你需要根据工具函数的描述来传递参数，不需要带有任何的符号
+
+注意：禁止混合输出步骤描述和最终答案！
 """
 
 tools=[]
