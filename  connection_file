@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<connections>
+<connection from="edge_center_east" to=" edge_east_center" />
+<connection from="edge_center_west" to=" edge_west_center" /></connections>

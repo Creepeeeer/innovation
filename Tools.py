@@ -70,6 +70,7 @@ def generate_node(ins):
     inputs=ins[1:-1]
     inputs=inputs.split(',')
     id=inputs[0]
+    id=id#[1:-1]
     x=inputs[1]
     y=inputs[2]
     if len(inputs)>3:
@@ -111,7 +112,7 @@ def generate_node(ins):
 
 GENERATE_NODE='''参数id是节点名称，x和y是坐标，type是节点类型，file是节点文件地址,作用是在节点文件中生成节点，请把参数分开填入，不要把参数当作一句话填入,你需要传入三个三个参数
 第一个是节点的名称，第二个是节点的x坐标，第三个是节点的y坐标，第四个是节点的类型，你需要根据你的需求来定义节点的类型,注意你需要分开传入三个参数否则会报错,
-并且你需要用 ()将参数包裹起来  注意：禁止混合输出步骤描述和最终答案！'''
+并且你需要用 ()将参数包裹起来并且参数不需要用""包裹，直接传入  注意：禁止混合输出步骤描述和最终答案！'''
 
 def generate_edge(ins):
 
@@ -130,13 +131,14 @@ def generate_edge(ins):
     #参数处理
     inputs=ins[1:-1]
     inputs=inputs.split(',')
-    id=inputs[0]
+    id=inputs[0]#[1:-1]
     if len(inputs)>1:
-        from_node=inputs[1]
+        from_node=inputs[1]#[2:-1]
+
     if len(inputs)>2:
-        to_node=inputs[2]
+        to_node=inputs[2]#[2:-1]
     if len(inputs)>3:
-        line_num=inputs[3]
+        line_num=inputs[3]#[2:-1]
     if len(inputs)>4:
         speed=inputs[4]
     if len(inputs)>5:
@@ -174,8 +176,11 @@ def generate_edge(ins):
     logging.info('Edge generated.')
     return "Edge generated successfully."
 
-GENERATE_EDGE='''参数id是边名称，from_node是起点，to_node是终点，file是边文件地址,作用是在边文件中生成边，如果用户没有明确说生成
-单向的道路，你在调用此工具函数时你需要调用两次这个函数，第一次是from到to，第二次是to到from，两次之间交换from和to的值。并且你需要用 ()将参数包裹起来
+GENERATE_EDGE='''参数id是边名称，from_node是起点，to_node是终点，file是边文件地址,作用是在边文件中生成边，
+注意！！
+1.如果用户没有明确说生成单向的道路，你在调用此工具函数时你需要调用两次这个函数，第一次是from到to，第二次是to到from，两次之间交换from和to的值。
+2.并且你需要用 ()将参数包裹起来
+3.并且参数不需要用""包裹，直接传入
 注意：禁止混合输出步骤描述和最终答案！'''
 
 
