@@ -1,3 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<nodes>
-<node id="'main_intersection'" x=" 0" y=" 0" type="priority" /><node id="'secondary1'" x=" -200" y=" 0" type="priority" /><node id="'secondary2'" x=" 200" y=" 0" type="priority" /><node id="'secondary3'" x=" 0" y=" -200" type="priority" /><node id="'secondary4'" x=" 0" y=" 200" type="priority" /></nodes>

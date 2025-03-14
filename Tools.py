@@ -17,7 +17,15 @@ def WriteJson_1(ins):
     return ins
 
 
-def add_net_file(config_file_path, net_file_value):
+def add_net_file(ins):
+
+    #参数处理
+    inputs=ins[1:-1]
+    inputs=inputs.split(',')
+    config_file_path=inputs[0]
+    net_file_value=inputs[1]
+
+
     #将net_file_value与sumocfg文件的共同根目录删除
     net_file_value = net_file_value.split('/')[-1]
 
@@ -46,18 +54,31 @@ def add_net_file(config_file_path, net_file_value):
 ADD_NET_FILES='''参数config_file_path是sumocfg文件地址，net_file_value是net文件名称,作用是在sumocfg文件中添加net文件'''
 
 
-def generate_node(id, x=0, y=0, type='priority',file='test/try.nod.xml'):
+def generate_node(ins):
+    #初始化参数
+    x=y=0
+    type='priority'
+    file='test/try.nod.xml'
+
+    #参数处理
+    inputs=ins[1:-1]
+    inputs=inputs.split(',')
+    id=inputs[0]
+    x=inputs[1]
+    y=inputs[2]
+    if len(inputs)>3:
+        tmp_type=inputs[3]
+    if len(inputs)>4:
+        tmp_file=inputs[4]
+
+
     #确保文件存在,不存在则创建,并写入<nodes>标签
     if not os.path.exists(file):
         with open(file, 'w') as f:
             f.write('<nodes>\n</nodes>')
             pass
 
-    inputs=id[1:-1]
-    inputs=inputs.split(',')
-    id=inputs[0]
-    x=inputs[1]
-    y=inputs[2]
+
     logging.info('Generating node {}'.format(id))
 
     tree = ET.parse(file)
@@ -85,12 +106,31 @@ def generate_node(id, x=0, y=0, type='priority',file='test/try.nod.xml'):
 GENERATE_NODE='''参数id是节点名称，x和y是坐标，type是节点类型，file是节点文件地址,作用是在节点文件中生成节点，请把参数分开填入，不要把参数当作一句话填入,你需要传入三个三个参数
 第一个是节点的名称，第二个是节点的x坐标，第三个是节点的y坐标，第四个是节点的类型，你需要根据你的需求来定义节点的类型,注意你需要分开传入三个参数否则会报错'''
 
-def generate_edge(id, from_node=0, to_node=0, line_num=0 ,speed='13.9', file='test/try.edg.xml'):
+def generate_edge(ins):
+
+    #初始化参数
+    from_node=0
+    to_node=0
+    line_num=0
+    speed='13.9'
+    file='test/try.edg.xml'
+
+    #参数处理
+    inputs=ins[1:-1]
+    id=inputs[0]
+    from_node=inputs[1]
+    to_node=inputs[2]
+    line_num=inputs[3]
+    speed=inputs[4]
+    if len(inputs)>5:
+        tmp_file=inputs[5]
+
     #确保文件存在,不存在则创建,并写入<edges>标签
     if not os.path.exists(file):
         with open(file, 'w') as f:
             f.write('<edges>\n</edges>')
             pass
+
 
     logging.info('Generating edge {}'.format(id))
 
@@ -100,12 +140,7 @@ def generate_edge(id, from_node=0, to_node=0, line_num=0 ,speed='13.9', file='te
     #确保root是<edges>标签
     if root.tag != 'edges':
         root = ET.Element('edges')
-    inputs=id[1:-1]
-    inputs=inputs.split(',')
-    id=inputs[0]
-    from_node=inputs[1]
-    to_node=inputs[2]
-    line_num=inputs[3]
+
     #生成edge
     edge_element = ET.SubElement(root, 'edge')
     edge_element.set('id', id)
@@ -126,7 +161,18 @@ GENERATE_EDGE='''参数id是边名称，from_node是起点，to_node是终点，
 单向的道路，你在调用此工具函数时你需要调用两次这个函数，第一次是from到to，第二次是to到from，两次之间交换from和to的值'''
 
 
-def generate_connection(from_edge, to_edge,file='test/try.con.xml'):
+def generate_connection(ins):
+    #初始化参数
+    file='test/try.con.xml'
+
+    #参数处理
+    inputs=ins[1:-1]
+    inputs=inputs.split(',')
+    from_edge=inputs[0]
+    to_edge=inputs[1]
+    if len(inputs)>2:
+        file=inputs[2]
+
     #确保文件存在,不存在则创建,并写入<connections>标签
     if not os.path.exists(file):
         with open(file, 'w') as f:
@@ -157,7 +203,28 @@ def generate_connection(from_edge, to_edge,file='test/try.con.xml'):
 
 GENERATE_CONNECTION='''参数from_edge是起点边，to_edge是终点边，file是连接文件地址,作用是在连接文件中生成连接'''
 
-def generate_net(output_file='test/try.net.xml',node_files='none',edge_files='none',connection_files='none',type_files='none'):
+def generate_net(ins):
+    #初始化参数
+    output_file='test/try.net.xml'
+    node_files='none'
+    edge_files='none'
+    connection_files='none'
+    type_files='none'
+
+    #参数处理
+    inputs=ins[1:-1]
+    if len(inputs)>0:
+        inputs=inputs.split(',')
+    output_file=inputs[0]
+    if len(inputs)>1:
+        node_files=inputs[1]
+    if len(inputs)>2:
+        edge_files=inputs[2]
+    if len(inputs)>3:
+        connection_files=inputs[3]
+    if len(inputs)>4:
+        type_files=inputs[4]
+
     #对每个不是none的文件使用netconvert像os.system('netconvert --node-files=net.nod.xml --edge-files=net.edg.xml --output-file=map.net.xml')转换
     command='netconvert'
     if node_files!='none':
@@ -176,7 +243,16 @@ def generate_net(output_file='test/try.net.xml',node_files='none',edge_files='no
 GENERATE_NET='''参数output_file是生成的net文件地址，node_files是节点文件地址，edge_files是边文件地址，connection_files是连接文件地址，type_files是类型文件地址,作用是生成net文件，并在sumocfg文件中添加net文件'''
 
 
-def add_route_file(config_file_path, route_file_value):
+def add_route_file(ins):
+    #初始化参数
+    route_file_value='none'
+
+    #参数处理
+    inputs=ins[1:-1]
+    inputs=inputs.split(',')
+    config_file_path=inputs[0]
+    route_file_value=inputs[1]
+
     #将route_file_value与sumocfg文件的共同根目录删除
     route_file_value = route_file_value.split('/')[-1]
 
@@ -204,7 +280,24 @@ def add_route_file(config_file_path, route_file_value):
 
 ADD_ROUTE_FILES='''参数config_file_path是sumocfg文件地址，route_file_value是route文件名称,作用是在sumocfg文件中添加route文件'''
 
-def generate_route(id,edges,color='1,1,0',repeat='0',file='test/try.rou.xml'):
+def generate_route(ins):
+    #初始化参数
+    color='1,1,0'
+    repeat='0'
+    file='test/try.rou.xml'
+
+    #参数处理
+    inputs=ins[1:-1]
+    inputs=inputs.split(',')
+    id=inputs[0]
+    edges=inputs[1]
+    if len(inputs)>2:
+        color=inputs[2]
+    if len(inputs)>3:
+        repeat=inputs[3]
+    if len(inputs)>4:
+        file=inputs[4]
+
     #确保文件存在,不存在则创建,并写入<routes>标签
     if not os.path.exists(file):
         with open(file, 'w') as f:
@@ -239,7 +332,30 @@ def generate_route(id,edges,color='1,1,0',repeat='0',file='test/try.rou.xml'):
 GENERATE_ROUTE='''参数id是路由名称，edges是边名称，color是颜色，repeat是重复次数，file是路由文件地址,作用是在路由文件中生成路由'''
 
 
-def generate_vehicle(id,route,type='none', stop='none',depart='0',color='1,1,0', file='test/try.rou.xml'):
+def generate_vehicle(ins):
+    #初始化参数
+    type='none'
+    stop='none'
+    depart='0'
+    color='1,1,0'
+    file='test/try.rou.xml'
+
+    #参数处理
+    inputs=ins[1:-1]
+    inputs=inputs.split(',')
+    id=inputs[0]
+    route=inputs[1]
+    if len(inputs)>2:
+        type=inputs[2]
+    if len(inputs)>3:
+        stop=inputs[3]
+    if len(inputs)>4:
+        depart=inputs[4]
+    if len(inputs)>5:
+        color=inputs[5]
+    if len(inputs)>6:
+        file=inputs[6]
+
     #确保文件存在,不存在则创建,并写入<routes>标签
     if not os.path.exists(file):
         with open(file, 'w') as f:
@@ -279,7 +395,28 @@ def generate_vehicle(id,route,type='none', stop='none',depart='0',color='1,1,0',
 GENERATE_VEHICLE='''参数id是车辆名称，route是路由名称，depart是出发时间，color是颜色，file是路由文件地址,作用是在路由文件中生成车辆'''
 
 
-def generate_flow(id,from_edge,to_edge,begin='0',end='1000',vehsPerHour='300',file='test/try.rou.xml'):
+def generate_flow(ins):
+    #初始化参数
+    begin='0'
+    end='1000'
+    vehsPerHour='300'
+    file='test/try.rou.xml'
+
+    #参数处理
+    inputs=ins[1:-1]
+    inputs=inputs.split(',')
+    id=inputs[0]
+    from_edge=inputs[1]
+    to_edge=inputs[2]
+    if len(inputs)>3:
+        begin=inputs[3]
+    if len(inputs)>4:
+        end=inputs[4]
+    if len(inputs)>5:
+        vehsPerHour=inputs[5]
+    if len(inputs)>6:
+        file=inputs[6]
+
     #确保文件存在,不存在则创建,并写入<routes>标签
     if not os.path.exists(file):
         with open(file, 'w') as f:
@@ -315,7 +452,19 @@ def generate_flow(id,from_edge,to_edge,begin='0',end='1000',vehsPerHour='300',fi
 
 GENERATE_FLOW='''参数id是流名称，from_edge是起点边，to_edge是终点边，begin是开始时间，end是结束时间，vehsPerHour是每小时车辆数，file是路由文件地址,作用是在路由文件中生成流'''
 
-def generate_vtype(id,vClass,file='test/try.rou.xml'):
+def generate_vtype(ins):
+    #初始化参数
+    file='test/try.rou.xml'
+
+    #参数处理
+    inputs=ins[1:-1]
+    inputs=inputs.split(',')
+    id=inputs[0]
+    vClass=inputs[1]
+    if len(inputs)>2:
+        file=inputs[2]
+
+
     #确保文件存在,不存在则创建,并写入<routes>标签
     if not os.path.exists(file):
         with open(file, 'w') as f:
@@ -347,7 +496,15 @@ def generate_vtype(id,vClass,file='test/try.rou.xml'):
 
 GENERATE_FLOW='''参数id是流名称，from_edge是起点边，to_edge是终点边，begin是开始时间，end是结束时间，vehsPerHour是每小时车辆数，file是路由文件地址,作用是在路由文件中生成流'''
 
-def add_add_file(config_file_path, add_file_value):
+def add_add_file(ins):
+
+    #参数处理
+    inputs=ins[1:-1]
+    inputs=inputs.split(',')
+    config_file_path=inputs[0]
+    add_file_value=inputs[1]
+
+
     #将add_file_value与sumocfg文件的共同根目录删除
     add_file_value = add_file_value.split('/')[-1]
 
@@ -375,7 +532,22 @@ def add_add_file(config_file_path, add_file_value):
 
 ADD_ADD_FILES='''参数config_file_path是sumocfg文件地址，add_file_value是add文件名称,作用是在sumocfg文件中添加add文件'''
 
-def generate_traffic_light(id, type, offset='0',  file='test/try.add.xml'):
+def generate_traffic_light(ins):
+    #初始化参数
+    offset='0'
+    file='test/try.add.xml'
+
+    #参数处理
+    inputs=ins[1:-1]
+    inputs=inputs.split(',')
+    id=inputs[0]
+    type=inputs[1]
+    if len(inputs)>2:
+        offset=inputs[2]
+    if len(inputs)>3:
+        file=inputs[3]
+
+
     #确保文件存在,不存在则创建,并写入<additional>标签
     if not os.path.exists(file):
         with open(file, 'w') as f:
@@ -410,7 +582,20 @@ def generate_traffic_light(id, type, offset='0',  file='test/try.add.xml'):
 
 GENERATE_TRAFFIC_LIGHT='''参数id是交通灯名称，type是交通灯类型，offset是偏移量，file是add文件地址,作用是在add文件中生成交通灯'''
 
-def generate_bus_stop(id, edge,startPos, endPos, file='test/try.add.xml'):
+def generate_bus_stop(ins):
+    #初始化参数
+    file='test/try.add.xml'
+
+    #参数处理
+    inputs=ins[1:-1]
+    inputs=inputs.split(',')
+    id=inputs[0]
+    edge=inputs[1]
+    startPos=inputs[2]
+    endPos=inputs[3]
+    if len(inputs)>4:
+        file=inputs[4]
+
     #确保文件存在,不存在则创建,并写入<additional>标签
     if not os.path.exists(file):
         with open(file, 'w') as f:
