@@ -129,11 +129,16 @@ def generate_edge(ins):
         f.write(ins)
     #参数处理
     inputs=ins[1:-1]
+    inputs=inputs.split(',')
     id=inputs[0]
-    from_node=inputs[1]
-    to_node=inputs[2]
-    line_num=inputs[3]
-    speed=inputs[4]
+    if len(inputs)>1:
+        from_node=inputs[1]
+    if len(inputs)>2:
+        to_node=inputs[2]
+    if len(inputs)>3:
+        line_num=inputs[3]
+    if len(inputs)>4:
+        speed=inputs[4]
     if len(inputs)>5:
         tmp_file=inputs[5]
 
@@ -251,7 +256,9 @@ def generate_net(ins):
     command+=' --output-file='+output_file
     os.system(command)
     logging.info('Net generated.')
-    add_net_file('test/try.sumocfg',output_file)
+    name='test/try.sumocfg'
+    name="("+name+","+output_file+")"
+    add_net_file(name)
     return "Net generated successfully."
 GENERATE_NET='''参数output_file是生成的net文件地址，node_files是节点文件地址，edge_files是边文件地址，connection_files是连接文件地址，type_files是类型文件地址,作用是生成net文件，并在sumocfg文件中添加net文件'''
 
@@ -315,7 +322,9 @@ def generate_route(ins):
     if not os.path.exists(file):
         with open(file, 'w') as f:
             f.write('<routes>\n</routes>')
-            add_route_file('test/try.sumocfg',file)
+            name='test/try.sumocfg'
+            name="("+name+","+file+")"
+            add_route_file(name)
             pass
 
     logging.info('Generating route {}'.format(id))
@@ -373,7 +382,9 @@ def generate_vehicle(ins):
     if not os.path.exists(file):
         with open(file, 'w') as f:
             f.write('<routes>\n</routes>')
-            add_route_file('test/try.sumocfg',file)
+            name='test/try.sumocfg'
+            name="("+name+","+file+")"
+            add_route_file(name)
             pass
 
     logging.info('Generating vehicle {}'.format(id))
@@ -434,7 +445,9 @@ def generate_flow(ins):
     if not os.path.exists(file):
         with open(file, 'w') as f:
             f.write('<routes>\n</routes>')
-            add_route_file('test/try.sumocfg',file)
+            name='test/try.sumocfg'
+            name="("+name+","+file+")"
+            add_route_file(name)
             pass
 
     logging.info('Generating flow {}'.format(id))
@@ -482,7 +495,9 @@ def generate_vtype(ins):
     if not os.path.exists(file):
         with open(file, 'w') as f:
             f.write('<routes>\n</routes>')
-            add_route_file('test/try.sumocfg',file)
+            name='test/try.sumocfg'
+            name="("+name+","+file+")"
+            add_route_file(name)
             pass
 
     logging.info('Generating vtype {}'.format(id))
@@ -565,7 +580,9 @@ def generate_traffic_light(ins):
     if not os.path.exists(file):
         with open(file, 'w') as f:
             f.write('<additional>\n</additional>')
-            add_add_file('test/try.sumocfg',file)
+            name='test/try.sumocfg'
+            name="("+name+","+file+")"
+            add_add_file(name)
             pass
 
     logging.info('Generating traffic light {}'.format(id))
@@ -613,7 +630,9 @@ def generate_bus_stop(ins):
     if not os.path.exists(file):
         with open(file, 'w') as f:
             f.write('<additional>\n</additional>')
-            add_add_file('test/try.sumocfg',file)
+            name='test/try.sumocfg'
+            name="("+name+","+file+")"
+            add_add_file(name)
             pass
 
     logging.info('Generating bus stop {}'.format(id))
@@ -642,46 +661,46 @@ def generate_bus_stop(ins):
 
 
 if __name__ == '__main__':
-    generate_node('node1', '0', '0', 'traffic_light')
-    generate_node('node2', '100', '0')
-    generate_node('node3', '0', '100')
-    generate_node('node4', '-100', '0')
-    generate_node('node5', '0', '-100')
+    generate_node("(node1,0,0,traffic_light)")
+    generate_node("(node2,100,0)")
+    generate_node("(node3,0,100)")
+    generate_node("(node4,-100,0)")
+    generate_node("(node5,0,-100)")
 
-    generate_edge('edge1', 'node1', 'node2','2')
-    generate_edge('edge2', 'node1', 'node3','2')
-    generate_edge('edge3', 'node1', 'node4','2')
-    generate_edge('edge4', 'node1', 'node5','2')
-    generate_edge('edge5', 'node2', 'node1','2')
-    generate_edge('edge6', 'node3', 'node1','2')
-    generate_edge('edge7', 'node4', 'node1','2')
-    generate_edge('edge8', 'node5', 'node1','2')
+    generate_edge("(edge1,node1,node2,2)")
+    generate_edge("(edge2,node1,node3,2)")
+    generate_edge("(edge3,node1,node4,2)")
+    generate_edge("(edge4,node1,node5,2)")
+    generate_edge("(edge5,node2,node1,2)")
+    generate_edge("(edge6,node3,node1,2)")
+    generate_edge("(edge7,node4,node1,2)")
+    generate_edge("(edge8,node5,node1,2)")
 
-    generate_connection('edge5', 'edge2')
-    generate_connection('edge5', 'edge3')
-    generate_connection('edge5', 'edge4')
-    generate_connection('edge6', 'edge1')
-    generate_connection('edge6', 'edge3')
-    generate_connection('edge6', 'edge4')
-    generate_connection('edge7', 'edge1')
-    generate_connection('edge7', 'edge2')
-    generate_connection('edge7', 'edge4')
-    generate_connection('edge8', 'edge1')
-    generate_connection('edge8', 'edge2')
-    generate_connection('edge8', 'edge3')
+    generate_connection("(edge5,edge2)")
+    generate_connection("(edge5,edge3)")
+    generate_connection("(edge5,edge4)")
+    generate_connection("(edge6,edge1)")
+    generate_connection("(edge6,edge3)")
+    generate_connection("(edge6,edge4)")
+    generate_connection("(edge7,edge1)")
+    generate_connection("(edge7,edge2)")
+    generate_connection("(edge7,edge4)")
+    generate_connection("(edge8,edge1)")
+    generate_connection("(edge8,edge2)")
+    generate_connection("(edge8,edge3)")
 
-    generate_net('test/try.net.xml', 'test/try.nod.xml', 'test/try.edg.xml', 'test/try.con.xml')
-    generate_route('route1', 'edge5 edge2')
-    generate_route('route2', 'edge5 edge3')
-    generate_route('route3', 'edge5 edge4')
-    generate_route('route4', 'edge8 edge1')
-    generate_vtype('BUS','bus')
-    generate_vehicle('vehicle2', 'route2')
-    generate_vehicle('vehicle3', 'route3')
-    generate_vehicle('vehicle4', 'route4')
-    generate_flow('flow1', 'edge5', 'edge2')
-    generate_flow('flow2', 'edge7', 'edge3')
-    generate_traffic_light('node1', 'static')
-    generate_bus_stop('stop1','edge5','50', '70')
-    generate_vehicle('vehicle1', 'route1', 'BUS','stop1')
+    generate_net("(test/try.net.xml,test/try.nod.xml,test/try.edg.xml,test/try.con.xml)")
+    generate_route("(route1,edge5 edge2)")
+    generate_route("(route2,edge5 edge3)")
+    generate_route("(route3,edge5 edge4)")
+    generate_route("(route4,edge8 edge1)")
+    generate_vtype("(BUS, bus)")
+    generate_vehicle("(vehicle2,route2)")
+    generate_vehicle("(vehicle3,route3)")
+    generate_vehicle("(vehicle4,route4)")
+    generate_flow("(flow1,edge5,edge2)")
+    generate_flow("(flow2,edge7,edge3)")
+    generate_traffic_light("(node1,static)")
+    generate_bus_stop("(stop1,edge5,50,70)")
+    generate_vehicle("(vehicle1,route1,BUS,stop1)")
     print("done")
