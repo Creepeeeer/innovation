@@ -1,5 +1,3 @@
 <?xml version='1.0' encoding='utf-8'?>
 <nodes>
-<node id="cross_center" x=" 0" y=" 0" type="priority" /><node id="cross_east" x=" 200" y=" 0" type="priority" />
-    <node id="cross_west" x=" -200" y=" 0" type="priority" /><node id="cross_north" x=" 0" y=" 200" type="priority" />
-    <node id="cross_south" x=" 0" y=" -200" type="priority" /></nodes>
+<node id="node1" x="0" y="0" type="traffic_light" /><node id="node2" x="100" y="0" type="priority" /><node id="node3" x="0" y="100" type="priority" /><node id="node4" x="-100" y="0" type="priority" /><node id="node5" x="0" y="-100" type="priority" /></nodes>

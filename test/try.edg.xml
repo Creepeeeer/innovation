@@ -1,10 +1,3 @@
 <?xml version='1.0' encoding='utf-8'?>
 <edges>
-<edge id="edge_center_east" from=" cross_center" to=" cross_east" numLanes=" edge_file" speed="13.9" />
-    <edge id="edge_east_center" from=" cross_east" to=" cross_center" numLanes=" edge_file" speed="13.9" />
-    <edge id="edge_center_west" from=" cross_center" to=" cross_west" numLanes=" edge_file" speed="13.9" />
-    <edge id="edge_west_center" from=" cross_west" to=" cross_center" numLanes=" edge_file" speed="13.9" />
-    <edge id="edge_center_north" from=" cross_center" to=" cross_north" numLanes=" edge_file" speed="13.9" />
-    <edge id="edge_north_center" from=" cross_north" to=" cross_center" numLanes=" edge_file" speed="13.9" />
-    <edge id="edge_center_south" from=" cross_center" to=" cross_south" numLanes=" edge_file" speed="13.9" />
-    <edge id="edge_south_center" from=" cross_south" to=" cross_center" numLanes=" edge_file" speed="13.9" /></edges>
+<edge id="edge1" from="node1" to="node2" numLanes="2" speed="13.9" /><edge id="edge2" from="node1" to="node3" numLanes="2" speed="13.9" /><edge id="edge3" from="node1" to="node4" numLanes="2" speed="13.9" /><edge id="edge4" from="node1" to="node5" numLanes="2" speed="13.9" /><edge id="edge5" from="node2" to="node1" numLanes="2" speed="13.9" /><edge id="edge6" from="node3" to="node1" numLanes="2" speed="13.9" /><edge id="edge7" from="node4" to="node1" numLanes="2" speed="13.9" /><edge id="edge8" from="node5" to="node1" numLanes="2" speed="13.9" /></edges>

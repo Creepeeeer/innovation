@@ -1,5 +1,5 @@
 
-import datetime
+
 import os
 import traci
 import xml.etree.ElementTree as ET
@@ -21,7 +21,7 @@ def add_net_file(ins):
 
     #参数处理
     inputs=ins[1:-1]
-    inputs=inputs.split(',')
+    inputs=inputs.split(", ")
     config_file_path=inputs[0]
     net_file_value=inputs[1]
 
@@ -60,23 +60,17 @@ def generate_node(ins):
     type='priority'
     file='test/try.nod.xml'
 
-    time=datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-    time=time.split(' ')[-1]
-    time = time.replace(':', '_')
-    logname='log_node'+time+'.log'
-    with open(logname, 'w') as f:
-        f.write(ins)
+
     #参数处理
     inputs=ins[1:-1]
-    inputs=inputs.split(',')
+    inputs=inputs.split(", ")
     id=inputs[0]
-    id=id#[1:-1]
     x=inputs[1]
     y=inputs[2]
     if len(inputs)>3:
-        tmp_type=inputs[3]
+        type=inputs[3]
     if len(inputs)>4:
-        tmp_file=inputs[4]
+        file=inputs[4]
 
 
     #确保文件存在,不存在则创建,并写入<nodes>标签
@@ -111,8 +105,7 @@ def generate_node(ins):
     return "Node generated successfully."
 
 GENERATE_NODE='''参数id是节点名称，x和y是坐标，type是节点类型，file是节点文件地址,作用是在节点文件中生成节点，请把参数分开填入，不要把参数当作一句话填入,你需要传入三个三个参数
-第一个是节点的名称，第二个是节点的x坐标，第三个是节点的y坐标，第四个是节点的类型，你需要根据你的需求来定义节点的类型,注意你需要分开传入三个参数否则会报错,
-并且你需要用 ()将参数包裹起来并且参数不需要用""包裹，直接传入  注意：禁止混合输出步骤描述和最终答案！'''
+第一个是节点的名称，第二个是节点的x坐标，第三个是节点的y坐标，第四个是节点的类型，你需要根据你的需求来定义节点的类型,注意你需要分开传入三个参数否则会报错'''
 
 def generate_edge(ins):
 
@@ -122,23 +115,17 @@ def generate_edge(ins):
     line_num=0
     speed='13.9'
     file='test/try.edg.xml'
-    time = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-    time = time.split(' ')[-1]
-    time = time.replace(':','_')
-    logname = 'log_edge' + time + '.log'
-    with open(logname, 'w') as f:
-        f.write(ins)
+
     #参数处理
     inputs=ins[1:-1]
-    inputs=inputs.split(',')
-    id=inputs[0]#[1:-1]
+    inputs=inputs.split(", ")
+    id=inputs[0]
     if len(inputs)>1:
-        from_node=inputs[1]#[2:-1]
-
+        from_node=inputs[1]
     if len(inputs)>2:
-        to_node=inputs[2]#[2:-1]
+        to_node=inputs[2]
     if len(inputs)>3:
-        line_num=inputs[3]#[2:-1]
+        line_num=inputs[3]
     if len(inputs)>4:
         speed=inputs[4]
     if len(inputs)>5:
@@ -176,12 +163,8 @@ def generate_edge(ins):
     logging.info('Edge generated.')
     return "Edge generated successfully."
 
-GENERATE_EDGE='''参数id是边名称，from_node是起点，to_node是终点，file是边文件地址,作用是在边文件中生成边，
-注意！！
-1.如果用户没有明确说生成单向的道路，你在调用此工具函数时你需要调用两次这个函数，第一次是from到to，第二次是to到from，两次之间交换from和to的值。
-2.并且你需要用 ()将参数包裹起来
-3.并且参数不需要用""包裹，直接传入
-注意：禁止混合输出步骤描述和最终答案！'''
+GENERATE_EDGE='''参数id是边名称，from_node是起点，to_node是终点，file是边文件地址,作用是在边文件中生成边，如果用户没有明确说生成
+单向的道路，你在调用此工具函数时你需要调用两次这个函数，第一次是from到to，第二次是to到from，两次之间交换from和to的值'''
 
 
 def generate_connection(ins):
@@ -190,7 +173,7 @@ def generate_connection(ins):
 
     #参数处理
     inputs=ins[1:-1]
-    inputs=inputs.split(',')
+    inputs=inputs.split(", ")
     from_edge=inputs[0]
     to_edge=inputs[1]
     if len(inputs)>2:
@@ -237,7 +220,7 @@ def generate_net(ins):
     #参数处理
     inputs=ins[1:-1]
     if len(inputs)>0:
-        inputs=inputs.split(',')
+        inputs=inputs.split(", ")
     output_file=inputs[0]
     if len(inputs)>1:
         node_files=inputs[1]
@@ -262,7 +245,7 @@ def generate_net(ins):
     os.system(command)
     logging.info('Net generated.')
     name='test/try.sumocfg'
-    name="("+name+","+output_file+")"
+    name="("+name+", "+output_file+")"
     add_net_file(name)
     return "Net generated successfully."
 GENERATE_NET='''参数output_file是生成的net文件地址，node_files是节点文件地址，edge_files是边文件地址，connection_files是连接文件地址，type_files是类型文件地址,作用是生成net文件，并在sumocfg文件中添加net文件'''
@@ -274,7 +257,7 @@ def add_route_file(ins):
 
     #参数处理
     inputs=ins[1:-1]
-    inputs=inputs.split(',')
+    inputs=inputs.split(", ")
     config_file_path=inputs[0]
     route_file_value=inputs[1]
 
@@ -313,7 +296,7 @@ def generate_route(ins):
 
     #参数处理
     inputs=ins[1:-1]
-    inputs=inputs.split(',')
+    inputs=inputs.split(", ")
     id=inputs[0]
     edges=inputs[1]
     if len(inputs)>2:
@@ -328,7 +311,7 @@ def generate_route(ins):
         with open(file, 'w') as f:
             f.write('<routes>\n</routes>')
             name='test/try.sumocfg'
-            name="("+name+","+file+")"
+            name="("+name+", "+file+")"
             add_route_file(name)
             pass
 
@@ -369,7 +352,7 @@ def generate_vehicle(ins):
 
     #参数处理
     inputs=ins[1:-1]
-    inputs=inputs.split(',')
+    inputs=inputs.split(", ")
     id=inputs[0]
     route=inputs[1]
     if len(inputs)>2:
@@ -433,7 +416,7 @@ def generate_flow(ins):
 
     #参数处理
     inputs=ins[1:-1]
-    inputs=inputs.split(',')
+    inputs=inputs.split(", ")
     id=inputs[0]
     from_edge=inputs[1]
     to_edge=inputs[2]
@@ -489,7 +472,7 @@ def generate_vtype(ins):
 
     #参数处理
     inputs=ins[1:-1]
-    inputs=inputs.split(',')
+    inputs=inputs.split(", ")
     id=inputs[0]
     vClass=inputs[1]
     if len(inputs)>2:
@@ -533,7 +516,7 @@ def add_add_file(ins):
 
     #参数处理
     inputs=ins[1:-1]
-    inputs=inputs.split(',')
+    inputs=inputs.split(", ")
     config_file_path=inputs[0]
     add_file_value=inputs[1]
 
@@ -572,7 +555,7 @@ def generate_traffic_light(ins):
 
     #参数处理
     inputs=ins[1:-1]
-    inputs=inputs.split(',')
+    inputs=inputs.split(", ")
     id=inputs[0]
     type=inputs[1]
     if len(inputs)>2:
@@ -586,7 +569,7 @@ def generate_traffic_light(ins):
         with open(file, 'w') as f:
             f.write('<additional>\n</additional>')
             name='test/try.sumocfg'
-            name="("+name+","+file+")"
+            name="("+name+", "+file+")"
             add_add_file(name)
             pass
 
@@ -623,7 +606,7 @@ def generate_bus_stop(ins):
 
     #参数处理
     inputs=ins[1:-1]
-    inputs=inputs.split(',')
+    inputs=inputs.split(", ")
     id=inputs[0]
     edge=inputs[1]
     startPos=inputs[2]
@@ -666,46 +649,46 @@ def generate_bus_stop(ins):
 
 
 if __name__ == '__main__':
-    generate_node("(node1,0,0,traffic_light)")
-    generate_node("(node2,100,0)")
-    generate_node("(node3,0,100)")
-    generate_node("(node4,-100,0)")
-    generate_node("(node5,0,-100)")
+    generate_node("(node1, 0, 0, traffic_light)")
+    generate_node("(node2, 100, 0)")
+    generate_node("(node3, 0, 100)")
+    generate_node("(node4, -100, 0)")
+    generate_node("(node5, 0, -100)")
 
-    generate_edge("(edge1,node1,node2,2)")
-    generate_edge("(edge2,node1,node3,2)")
-    generate_edge("(edge3,node1,node4,2)")
-    generate_edge("(edge4,node1,node5,2)")
-    generate_edge("(edge5,node2,node1,2)")
-    generate_edge("(edge6,node3,node1,2)")
-    generate_edge("(edge7,node4,node1,2)")
-    generate_edge("(edge8,node5,node1,2)")
+    generate_edge("(edge1, node1, node2, 2)")
+    generate_edge("(edge2, node1, node3, 2)")
+    generate_edge("(edge3, node1, node4, 2)")
+    generate_edge("(edge4, node1, node5, 2)")
+    generate_edge("(edge5, node2, node1, 2)")
+    generate_edge("(edge6, node3, node1, 2)")
+    generate_edge("(edge7, node4, node1, 2)")
+    generate_edge("(edge8, node5, node1, 2)")
 
-    generate_connection("(edge5,edge2)")
-    generate_connection("(edge5,edge3)")
-    generate_connection("(edge5,edge4)")
-    generate_connection("(edge6,edge1)")
-    generate_connection("(edge6,edge3)")
-    generate_connection("(edge6,edge4)")
-    generate_connection("(edge7,edge1)")
-    generate_connection("(edge7,edge2)")
-    generate_connection("(edge7,edge4)")
-    generate_connection("(edge8,edge1)")
-    generate_connection("(edge8,edge2)")
-    generate_connection("(edge8,edge3)")
+    generate_connection("(edge5, edge2)")
+    generate_connection("(edge5, edge3)")
+    generate_connection("(edge5, edge4)")
+    generate_connection("(edge6, edge1)")
+    generate_connection("(edge6, edge3)")
+    generate_connection("(edge6, edge4)")
+    generate_connection("(edge7, edge1)")
+    generate_connection("(edge7, edge2)")
+    generate_connection("(edge7, edge4)")
+    generate_connection("(edge8, edge1)")
+    generate_connection("(edge8, edge2)")
+    generate_connection("(edge8, edge3)")
 
-    generate_net("(test/try.net.xml,test/try.nod.xml,test/try.edg.xml,test/try.con.xml)")
-    generate_route("(route1,edge5 edge2)")
-    generate_route("(route2,edge5 edge3)")
-    generate_route("(route3,edge5 edge4)")
-    generate_route("(route4,edge8 edge1)")
+    generate_net("(test/try.net.xml, test/try.nod.xml, test/try.edg.xml, test/try.con.xml)")
+    generate_route("(route1, edge5 edge2)")
+    generate_route("(route2, edge5 edge3)")
+    generate_route("(route3, edge5 edge4)")
+    generate_route("(route4, edge8 edge1)")
     generate_vtype("(BUS, bus)")
-    generate_vehicle("(vehicle2,route2)")
-    generate_vehicle("(vehicle3,route3)")
-    generate_vehicle("(vehicle4,route4)")
-    generate_flow("(flow1,edge5,edge2)")
-    generate_flow("(flow2,edge7,edge3)")
-    generate_traffic_light("(node1,static)")
-    generate_bus_stop("(stop1,edge5,50,70)")
-    generate_vehicle("(vehicle1,route1,BUS,stop1)")
+    generate_vehicle("(vehicle2, route2)")
+    generate_vehicle("(vehicle3, route3)")
+    generate_vehicle("(vehicle4, route4)")
+    generate_flow("(flow1, edge5, edge2)")
+    generate_flow("(flow2, edge7, edge3)")
+    generate_traffic_light("(node1, static)")
+    generate_bus_stop("(stop1, edge5, 50, 70)")
+    generate_vehicle("(vehicle1, route1, BUS, stop1)")
     print("done")
