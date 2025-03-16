@@ -1,3 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <nodes>
-<node id="node1" x="0" y="0" type="priority" /><node id="node2" x="200" y="0" type="priority" /><node id="node3" x="400" y="0" type="priority" /><node id="node4" x="0" y="200" type="priority" /><node id="node5" x="0" y="400" type="priority" /></nodes>
+<node id="center" x="0" y="0" type="priority" />
+    <node id="north" x="0" y="100" type="priority" />
+    <node id="south" x="0" y="-100" type="priority" />
+    <node id="east" x="100" y="0" type="priority" />
+    <node id="west" x="-100" y="0" type="priority" /></nodes>
