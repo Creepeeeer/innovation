@@ -1,0 +1,3 @@
+<?xml version='1.0' encoding='utf-8'?>
+<connections>
+<connection from="E0_2" to="E2_0" /><connection from="E0_2" to="E2_3" /><connection from="E2_0" to="E0_2" /><connection from="E2_0" to="E0_4" /><connection from="E2_0" to="E0_6" /><connection from="E2_0" to="E0_7" /><connection from="E2_3" to="E3_2" /><connection from="E3_2" to="E2_0" /><connection from="E3_2" to="E2_3" /><connection from="E0_6" to="E6_0" /><connection from="E0_6" to="E6_8" /><connection from="E6_0" to="E0_2" /><connection from="E6_0" to="E0_4" /><connection from="E6_0" to="E0_6" /><connection from="E6_0" to="E0_7" /></connections>
