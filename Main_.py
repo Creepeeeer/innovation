@@ -32,18 +32,15 @@ import Tools
 
 
 template = """
-你需要从用户的输入中提取sumo构建的信息,然后根据用户的表述构建出路网对应的结构文件，如node和edge，接下来是一些你需要必须要知道的信息
+你需要从用户的输入中提取sumo构建的信息,然后根据用户的表述构建出路网中的节点，你只需要生成节点，不需要任何多余的参数，接下来是一些你需要必须要知道的信息
 你在进行工具函数调用时需要严格阅读工具函数的描述，以确保你的输入是正确的，否则可能会导致错误
 一定要根据工具函数的描述进行参数的传入
 传入参数时首先是用圆括号()包裹，然后变量用""包裹，字符串变量不需要添加额外的引号,如果有多个变量，用逗号隔开，如("变量1","变量2")
-
-SUMO构建一条道路需要二个步骤
+你需要根据工具函数只生成节点，并且把最终生成的节点的id和对应的x，y返回给用户
 1. 生成节点 ，两个节点作为道路的两端，节点的xml格式是```<node id="" x="" y="" type="" />```node id是节点的id，是唯一的标识，你需要记住你生成的每个节点的id，以方便你进行下一步
 x和y是节点的坐标，type是节点的类型，你可以自己定义节点的类型，也可以使用默认的类型，一个节点就需要用这种标签包裹
-2  生成边，边的xml格式是```<edge id="" from="" to="" numLanes="" speed="" /> ```edge id是车道的唯一标识，from是边的起始节点的id，to是边的终止节点的id，numLanes是车道的数量，speed是车道的速度
-注意，生成边是单向的，若想生成双向的边，需要生成两条边，一条是from到to，另一条是to到from,所以除非用户明确说生成单向的道路，否则我们一般都是生成
-双向的道路，也就是说你需要对应from to 节点你需要调用两次生成边的函数，一次是from到to，另一次是to到from，两次之间交换from和to的值
 
+你只需要生成节点
 注意：禁止混合输出步骤描述和最终答案！
 你会拥有完成这些任务的工具函数，你需要根据工具函数的描述，传入正确的参数，以完成你的任务
 你需要从用户的输入中提取sumo构建的信息，自己定义出对应的变量id，如果用户没有提到更具体的信息，如节点的坐标，具体边两端节点
@@ -54,7 +51,7 @@ x和y是节点的坐标，type是节点的类型，你可以自己定义节点�
 
 注意：禁止混合输出步骤描述和最终答案！
 注意：你需要考虑道路之间的逻辑链接以保证生成的道路可以满足用户的需求
-
+注意：你只需要生成节点，不需要生成边和连接，你不需要任何多余的操作
 
 最终你需要返回用户的输入和你生成节点的id以及对应的x，y
 格式为```
@@ -140,6 +137,9 @@ tools.append(generate_net_tool)
 tools.append(add_route_file_tool)
 tools.append(generate_route_tool)
 tools.append(generate_vehicle_tool)
+
+
+
 agent = initialize_agent(
 
     tools,
@@ -154,10 +154,60 @@ import os;
 
 ins="""“我打算设计一个交通仿真场景，模拟一个小型城市区域的交通状况。这个区域有一个主要的十字路口，周围有几个次要路口，路口之间的距离大约在200到400米之间。
     每个方向的道路都有两条车道，车辆行驶速度大约在每小时30到50公里之间。"""
-ans= agent.invoke(ins)
-print('-'*20)
-print(ans)
-while True:
-    ins=str(input())
-    agent.invoke(ins)
+cor="""注意，你只需要生成节点，不需要生成边和连接，你不需要任何多余的操作
+最终你需要返回用户的输入和你生成节点的id以及对应的x，y
+【节点返回的格式】
+nodes：{
 
+node_1:{
+            id:
+            x:
+            y:
+            }
+
+
+}
+返回也不需要任何多余的操作
+"""
+ins+=cor
+ans= agent.invoke(ins)
+
+
+usrinput=ans['input']
+nodeinfo=ans['output']
+
+print(nodeinfo)
+
+chat_2 = ChatOpenAI(
+    model='deepseek-chat',
+    openai_api_key="sk-585be5c642e74ca0b11d9e6547a1084d",
+    openai_api_base='https://api.deepseek.com',
+    max_tokens=1024
+)
+
+
+template_2 = """
+你需要接受用户的输入，和一些节点信息,你不需要生成节点，你只需要检查输入的节点信息是否满足用户的需求
+你需要从用户的输入中提取构建路网的节点信息，然后去和你接受的节点进行比对
+查看是否输入的这些节点信息和你从用户中提取的节点信息是否一致
+如果可以满足用户的需求，你需要返回一个字符串，告诉用户输入的节点信息可以满足用户的需求
+如果不能满足用户的需求，你需要返回一个字符串，告诉如何修改节点信息以满足用户的需求
+
+
+"""
+agent_2 = initialize_agent(
+
+    tools,
+    llm= chat_2,
+    template=template_2,
+    verbose=True,
+    handle_parsing_errors = True
+)
+
+
+
+Input=f"此为用户的输入{usrinput}，此为生成的节点信息{nodeinfo}"
+Input=template_2+Input
+ans= agent_2.invoke(Input)
+
+print(ans)

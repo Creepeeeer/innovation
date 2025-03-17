@@ -1,3 +1,3 @@
 <?xml version='1.0' encoding='utf-8'?>
 <connections>
-<connection from="conn1" to="edge1" /></connections>
+<connection from="edge1" to="edge2" /></connections>
