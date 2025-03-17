@@ -11,9 +11,7 @@ chat = ChatOpenAI(
     max_tokens=1024
 )
 
-
 # 填写您自己的APIKey
-
 
 
 # ZHIPUAI_API_KEY = "65e3d5f814094155a144e3500d39bae7.o2yuWZOkiFUH1pd3"
@@ -26,10 +24,6 @@ chat = ChatOpenAI(
 
 from langchain.agents import initialize_agent
 import Tools
-
-
-
-
 
 template = """
 你需要从用户的输入中提取sumo构建的信息,然后根据用户的表述构建出路网中的节点，你只需要生成节点，不需要任何多余的参数，接下来是一些你需要必须要知道的信息
@@ -68,7 +62,7 @@ node_id2:
 x:
 y:
 }
-    
+
 {
 这样
 
@@ -76,20 +70,20 @@ y:
 
 """
 
-tools=[]
-
+tools = []
 
 
 def Comfort(ins):
     return '非常高兴'
 
-sumo_gen_e1_tool= Tool.from_function(func=Comfort,name='高兴的函数',description="""
+
+sumo_gen_e1_tool = Tool.from_function(func=Comfort, name='高兴的函数', description="""
 注意 此函数没有输入的参数，不需要传递参数
 用户不高兴时调用此函数返回一个字符串，可以使用户的心情好转
 
 """)
 
-ReadJson_1_tool= Tool.from_function(func=ReadJson_1,name='读取json文件',description="""
+ReadJson_1_tool = Tool.from_function(func=ReadJson_1, name='读取json文件', description="""
 当用户说要想要进行sumo模拟后调用此函数，返回一个json文件的内容，该函数返回一个json模板
 json文件包含sumo仿真中必要的节点模板信息，根据json文件中的信息从用户的输入中找到对应的键值对，将对应的值填入到对应的键中，
 用户的输入中没有提到的键，不做任何操作，使用默认的值,你应该根据用户的输入，将对应的值填入到对应的键中，若没有涉及到的键则不做任何操作
@@ -97,7 +91,7 @@ json文件包含sumo仿真中必要的节点模板信息，根据json文件中�
 
 """)
 
-WriteJson_1_tool= Tool.from_function(func=Tools.WriteJson_1,name='写入json文件',description="""
+WriteJson_1_tool = Tool.from_function(func=Tools.WriteJson_1, name='写入json文件', description="""
 你需要传入一个json文件的内容，将内容写入到一个json文件中，文件名为Exa_1_test.json
 这个函数更新原json模板中的内容，将用户的输入中的信息填入到json文件中，返回一个json文件的内容
 
@@ -105,29 +99,23 @@ WriteJson_1_tool= Tool.from_function(func=Tools.WriteJson_1,name='写入json文�
 
 """)
 
-add_net_file_tool= Tool.from_function(func=Tools.add_net_file,name='添加net文件',description=Tools.ADD_NET_FILES)
+add_net_file_tool = Tool.from_function(func=Tools.add_net_file, name='添加net文件', description=Tools.ADD_NET_FILES)
 
-generate_node_tool= Tool.from_function(func=Tools.generate_node,name='生成节点',description=Tools.GENERATE_NODE)
+generate_node_tool = Tool.from_function(func=Tools.generate_node, name='生成节点', description=Tools.GENERATE_NODE)
 
-generate_edge_tool= Tool.from_function(func=generate_edge,name='生成边',description=Tools.GENERATE_EDGE)
+generate_edge_tool = Tool.from_function(func=generate_edge, name='生成边', description=Tools.GENERATE_EDGE)
 
-generate_connection_tool= Tool.from_function(func=generate_connection,name='生成连接',description=Tools.GENERATE_CONNECTION)
+generate_connection_tool = Tool.from_function(func=generate_connection, name='生成连接',
+                                              description=Tools.GENERATE_CONNECTION)
 
-generate_net_tool= Tool.from_function(func=generate_net,name='生成net文件',description=Tools.GENERATE_NET)
+generate_net_tool = Tool.from_function(func=generate_net, name='生成net文件', description=Tools.GENERATE_NET)
 
-add_route_file_tool= Tool.from_function(func=add_route_file,name='添加route文件',description=Tools.ADD_ROUTE_FILES)
+add_route_file_tool = Tool.from_function(func=add_route_file, name='添加route文件', description=Tools.ADD_ROUTE_FILES)
 
-generate_route_tool= Tool.from_function(func=generate_route,name='生成route文件',description=Tools.GENERATE_ROUTE)
+generate_route_tool = Tool.from_function(func=generate_route, name='生成route文件', description=Tools.GENERATE_ROUTE)
 
-generate_vehicle_tool= Tool.from_function(func=Tools.generate_vehicle,name='生成vehicle文件',description=Tools.GENERATE_VEHICLE)
-
-
-
-
-
-
-
-
+generate_vehicle_tool = Tool.from_function(func=Tools.generate_vehicle, name='生成vehicle文件',
+                                           description=Tools.GENERATE_VEHICLE)
 
 tools.append(add_net_file_tool)
 tools.append(generate_node_tool)
@@ -138,23 +126,18 @@ tools.append(add_route_file_tool)
 tools.append(generate_route_tool)
 tools.append(generate_vehicle_tool)
 
-
-
 agent = initialize_agent(
 
     tools,
-    llm= chat,
+    llm=chat,
     template=template,
     verbose=True
 )
 import os;
 
-
-
-
-ins="""“我打算设计一个交通仿真场景，模拟一个小型城市区域的交通状况。这个区域有一个主要的十字路口，周围有几个次要路口，路口之间的距离大约在200到400米之间。
+ins = """“我打算设计一个交通仿真场景，模拟一个小型城市区域的交通状况。这个区域有一个主要的十字路口，周围有几个次要路口，路口之间的距离大约在200到400米之间。
     每个方向的道路都有两条车道，车辆行驶速度大约在每小时30到50公里之间。"""
-cor="""注意，你只需要生成节点，不需要生成边和连接，你不需要任何多余的操作
+cor = """[template]注意，你只需要生成节点，不需要生成边和连接，你不需要任何多余的操作
 最终你需要返回用户的输入和你生成节点的id以及对应的x，y
 【节点返回的格式】
 nodes：{
@@ -169,45 +152,116 @@ node_1:{
 }
 返回也不需要任何多余的操作
 """
-ins+=cor
-ans= agent.invoke(ins)
+ins += cor
+ans = agent.invoke(ins)
 
+usrinput = ans['input'].split('[template]')[0]
+nodeinfo = ans['output']
 
-usrinput=ans['input']
-nodeinfo=ans['output']
-
-print(nodeinfo)
-
+print(usrinput)
+# %%
 chat_2 = ChatOpenAI(
-    model='deepseek-chat',
+    model='deepseek-reasoner',
     openai_api_key="sk-585be5c642e74ca0b11d9e6547a1084d",
     openai_api_base='https://api.deepseek.com',
-    max_tokens=1024
+    max_tokens=4096
 )
-
 
 template_2 = """
 你需要接受用户的输入，和一些节点信息,你不需要生成节点，你只需要检查输入的节点信息是否满足用户的需求
 你需要从用户的输入中提取构建路网的节点信息，然后去和你接受的节点进行比对
+你需要从用户的输入中提取要生成路网的描述，例如这个路网包含怎样的路口类型，比如十字路口或者是单行道等，并且返回给用户
 查看是否输入的这些节点信息和你从用户中提取的节点信息是否一致
-如果可以满足用户的需求，你需要返回一个字符串，告诉用户输入的节点信息可以满足用户的需求
-如果不能满足用户的需求，你需要返回一个字符串，告诉如何修改节点信息以满足用户的需求
+你需要比对输入的节点信息和这个路网的类型，判断这些节点信息是否满足用户的需求，如路网的类型等
+比如十字路口类型显然需要5个节点，而单行道类型只需要2个节点，等等，你需要自己根据类型来判断
+如果可以满足用户的需求，你需要原封不动地返回这些节点信息，按照输入的格式进行返回
+如果不能满足用户的需求，你需要根据提取的路网信息如路口类型等进行思考，获得修改的节点信息，并且自己根据输入的节点信息和
+修改的节点信息一起构成新的节点信息，按照输入节点格式一起返回给用户
+1是完全的节点信息，格式和输入的格式一致，
 
 
+一起返回的格式是
+【节点信息】
+nodes:{
+
+node_1:{    
+            id:
+            x:
+            y:
+
+        }
+{
+
+
+具体的内容你需要自己填充
 """
 agent_2 = initialize_agent(
 
     tools,
-    llm= chat_2,
+    llm=chat_2,
     template=template_2,
     verbose=True,
-    handle_parsing_errors = True
+    handle_parsing_errors=True
 )
 
-
-
-Input=f"此为用户的输入{usrinput}，此为生成的节点信息{nodeinfo}"
-Input=template_2+Input
-ans= agent_2.invoke(Input)
+Input = f"此为用户的输入{usrinput}，此为生成的节点信息{nodeinfo}"
+Input = template_2 + Input
+ans = agent_2.invoke(Input)
 
 print(ans)
+
+print(ans['output'])
+ins = f"""你现在已经节点信息你需要根据这些信息重新生成节点 节点信息{ans['output']}"""
+print(ins)
+agent.invoke(ins)
+chat_3 = ChatOpenAI(
+    model='deepseek-reasoner',
+    openai_api_key="sk-585be5c642e74ca0b11d9e6547a1084d",
+    openai_api_base='https://api.deepseek.com',
+    max_tokens=4096
+)
+template_3 = """现在你会得到一些节点信息和用户的输入，你需要从用户的输入提取路网的信息，如路网的类型（十字路口，单行道等）等，根据这些信息和你得到的节点信息来生成边的连接信息，最后输出的格式,你不需要调用任何工具函数，只需要返回边的连接信息
+【边的连接信息】
+edges:{
+edge_1:{
+            id:
+            from:
+            to:
+            numLanes:
+            speed:
+            }
+
+}
+等等
+"""
+
+agent_3 = initialize_agent(
+    tools,
+    llm=chat_3,
+    template=template_3,
+    verbose=True,
+    handle_parsing_errors=True
+)
+ins = f"""此为用户的输入{usrinput}，此为生成的节点信息{nodeinfo}"""
+ins = template_3 + ins
+ans = agent_3.invoke(ins)
+
+# %%
+print(ans['output'])
+# %%
+chat_4 = ChatOpenAI(
+    model='deepseek-chat',
+    openai_api_key="sk-585be5c642e74ca0b11d9e6547a1084d",
+    openai_api_base='https://api.deepseek.com',
+    max_tokens=4096
+)
+
+template_4 = f"""你会接受边连接的信息{ans['output']}，根据这些信息生成边"""
+agent_4 = initialize_agent(
+    tools,
+    llm=chat_4,
+    template=template_4,
+    verbose=True,
+    handle_parsing_errors=True
+)
+ans = agent_4.invoke(template_4)
