@@ -531,7 +531,7 @@ def generate_vtype(ins):
     logging.info('Vtype generated.')
     return "Vtype generated successfully."
 
-GENERATE_FLOW='''参数id是流名称，from_edge是起点边，to_edge是终点边，begin是开始时间，end是结束时间，vehsPerHour是每小时车辆数，file是路由文件地址,作用是在路由文件中生成流'''
+GENERATE_VTYPE='''参数id是流名称，from_edge是起点边，to_edge是终点边，begin是开始时间，end是结束时间，vehsPerHour是每小时车辆数，file是路由文件地址,作用是在路由文件中生成流'''
 
 def add_add_file(ins):
 
@@ -665,6 +665,9 @@ def generate_bus_stop(ins):
 
     logging.info('Bus stop generated.')
     return "Bus stop generated successfully."
+
+GENERATE_BUS_STOP='''参数id是车站名称，edge是边名称，startPos是起始位置，endPos是结束位置，file是add文件地址,作用是在add文件中生成车站'''
+
 
 
 class Sim(object):
