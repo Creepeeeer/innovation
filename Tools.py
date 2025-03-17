@@ -5,6 +5,21 @@ import traci
 import xml.etree.ElementTree as ET
 import logging
 import sumolib
+import sys
+import time
+
+
+if 'SUMO_HOME' in os.environ:
+    tools = os.path.join(os.environ['SUMO_HOME'], 'tools')
+    sys.path.append(tools)
+    # print(sys.path)
+    # print('SUMO_HOME is In Environment!')
+else:
+    sys.exit("please declare environment variable 'SUMO_HOME'")
+# print(tools)
+from sumolib import checkBinary
+
+
 def ReadJson_1(ins):
     with open('Config/Exa_1.json','r') as f:
         json_example = f.read()
@@ -652,9 +667,158 @@ def generate_bus_stop(ins):
     return "Bus stop generated successfully."
 
 
+class Sim(object):
+    def __init__(self, sumo_config, GUI=True):
+        self.sumo_config = sumo_config  # sumo config 文件
+        self.launch_env_flag = False
+        self.GUI = GUI
+
+    def launchEnv(self):
+        """开始模拟(通过traci来获得其中数据)
+        """
+        if self.GUI:
+            sumo_gui = 'sumo-gui'
+        else:
+            sumo_gui = 'sumo'
+
+        traci.start([
+            sumo_gui,
+            "-c", self.sumo_config, "--start", "--quit-on-end"
+        ])  # "-v" 显示仿真详细信息
+        self.launch_env_flag = True
+
+    def close(self):
+        """关闭实验环境
+        """
+        traci.close()
+        self.launch_env_flag = False
+        sys.stdout.flush()
+
+    def reset(self):
+        """关闭当前环境, 并开启一个新的环境
+        """
+        self.close()
+        self.launchEnv()
+
+    def step(self):
+        """一直进行仿真，直到结束
+        """
+        steps = 0
+        assert self.launch_env_flag
+        while traci.simulation.getMinExpectedNumber() > 0:  # 当路网里面还有车。traci.simulation.getMinExpectedNumber() 函数获取当前正在活动的车辆以及准备活动的车辆数。表示路网中车辆数。如果车辆数为 0，说明所有车辆已经离开路网。仿真可以停止了。
+            traci.simulationStep()  # traci.simulationStep()函数可以使整个仿真向后运行1s
+            steps = steps + 1
+            time.sleep(0.1)
+        # print(steps)
+
+
+    def runSim(self):
+        """开始模拟
+        """
+
+        start=time.time()
+        self.launchEnv()  # 初始化环境
+        try:
+            self.step()  # 进行模拟
+        except Exception as e:
+            print(e)
+        self.close()  # 关闭环境
+
+
+def start_sumo_gui(ins):
+
+    #初始化参数
+    sumo_config = "test/try.sumocfg"
+
+    #参数处理
+    inputs=ins[1:-1]
+    inputs=inputs.split(", ")
+    if len(inputs)>0:
+        sumo_config=inputs[0]
+    sumo_sim = Sim(sumo_config)
+    sumo_sim.runSim()
+
+START_SUMO_GUI='''参数sumo_config是sumocfg文件地址,作用是启动sumo-gui
+注意！！
+1.你需要用 ()将参数包裹起来
+2.并且参数不需要用""包裹，直接传入
+3.如果你没有传入参数，那么默认使用test/try.sumocfg文件'''
+
+def generate_sumocfg(ins):
+    #初始化参数
+    file='test/try.sumocfg'
+
+    #参数处理
+    inputs=ins[1:-1]
+    inputs=inputs.split(", ")
+    if len(inputs)>0:
+        file=inputs[0]
+
+    #确保文件存在,不存在则创建,并写入<configuration>标签
+    if not os.path.exists(file):
+        with open(file, 'w') as f:
+            f.write('<configuration>\n</configuration>')
+            pass
+
+    logging.info('Generating sumocfg')
+
+    tree = ET.parse(file)
+    root = tree.getroot()
+
+    #确保root是<configuration>标签
+    if root.tag != 'configuration':
+        root = ET.Element('configuration')
+
+    #设置input标签块
+    input_element = ET.SubElement(root, 'input')
+    net_file_element = ET.SubElement(input_element, 'net-file')
+    #设置time标签
+    time_element = ET.SubElement(root, 'time')
+    time_element.set('begin', '0')
+    time_element.set('end', '1000')
+
+    #写入修改后的XML到新文件中（或者覆盖原文件）
+    output_file_path = file
+    with open(output_file_path, 'wb') as f:
+        tree.write(f, encoding='utf-8', xml_declaration=True)
+
+    logging.info('Sumocfg generated.')
+    return "Sumocfg generated successfully."
+
+GENERATE_SUMOCFG='''参数file是sumocfg文件地址,作用是在sumocfg文件中生成sumocfg
+注意！！
+1.你需要用 ()将参数包裹起来
+2.并且参数不需要用""包裹，直接传入
+3.如果你没有传入参数，那么默认使用test/try.sumocfg文件'''
+
+def clear_file(ins):
+    #参数处理
+    inputs=ins[1:-1]
+    inputs=inputs.split(", ")
+    file=inputs[0]
+
+    #删除文件
+    if os.path.exists(file):
+        os.remove(file)
+        return "File cleared successfully."
+    else:
+        return "File not found."
+
+CLEAR_FILE='''参数file是文件地址,作用是删除你指定的文件
+注意！！
+1.你需要用 ()将参数包裹起来
+2.并且参数不需要用""包裹，直接传入'''
 
 
 if __name__ == '__main__':
+    clear_file("(test/try.net.xml)")
+    clear_file("(test/try.nod.xml)")
+    clear_file("(test/try.edg.xml)")
+    clear_file("(test/try.con.xml)")
+    clear_file("(test/try.rou.xml)")
+    clear_file("(test/try.add.xml)")
+    clear_file("(test/try.sumocfg)")
+    generate_sumocfg("(test/try.sumocfg)")
     generate_node("(node1, 0, 0, traffic_light)")
     generate_node("(node2, 100, 0)")
     generate_node("(node3, 0, 100)")
@@ -697,4 +861,5 @@ if __name__ == '__main__':
     generate_traffic_light("(node1, static)")
     generate_bus_stop("(stop1, edge5, 50, 70)")
     generate_vehicle("(vehicle1, route1, BUS, stop1)")
+    start_sumo_gui("(test/try.sumocfg)")
     print("done")
