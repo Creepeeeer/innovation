@@ -5,7 +5,7 @@ from langchain_openai import ChatOpenAI
 from Tools import ReadJson_1, generate_edge, generate_connection, generate_net, add_route_file, generate_route
 
 chat = ChatOpenAI(
-    model='deepseek-reasoner',
+    model='deepseek-chat',
     openai_api_key="sk-585be5c642e74ca0b11d9e6547a1084d",
     openai_api_base='https://api.deepseek.com',
     max_tokens=1024
@@ -54,6 +54,29 @@ x和y是节点的坐标，type是节点的类型，你可以自己定义节点�
 
 注意：禁止混合输出步骤描述和最终答案！
 注意：你需要考虑道路之间的逻辑链接以保证生成的道路可以满足用户的需求
+
+
+最终你需要返回用户的输入和你生成节点的id以及对应的x，y
+格式为```
+{
+usr_input:用户的输入
+nodes:{
+{
+node_id1:
+x:
+y:
+}
+{
+node_id2:
+x:
+y:
+}
+    
+{
+这样
+
+```
+
 """
 
 tools=[]
@@ -132,6 +155,8 @@ import os;
 ins="""“我打算设计一个交通仿真场景，模拟一个小型城市区域的交通状况。这个区域有一个主要的十字路口，周围有几个次要路口，路口之间的距离大约在200到400米之间。
     每个方向的道路都有两条车道，车辆行驶速度大约在每小时30到50公里之间。"""
 ans= agent.invoke(ins)
+print('-'*20)
+print(ans)
 while True:
     ins=str(input())
     agent.invoke(ins)

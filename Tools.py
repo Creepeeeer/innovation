@@ -165,7 +165,7 @@ def generate_edge(ins):
     logging.info('Edge generated.')
     return "Edge generated successfully."
 
-GENERATE_EDGE='''参数id是边名称，from_node是起点，to_node是终点，file是边文件地址,作用是在边文件中生成边，
+GENERATE_EDGE='''参数id是边名称，from_node是起点节点，to_node是终点节点，line_num是车道数量，speed是车道速度，file是边文件地址,作用是在边文件中生成边
 注意！！
 1.如果用户没有明确说生成单向的道路，你在调用此工具函数时你需要调用两次这个函数，第一次是from到to，第二次是to到from，两次之间交换from和to的值。
 2.并且你需要用 ()将参数包裹起来

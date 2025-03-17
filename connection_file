@@ -1,3 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<connections>
-<connection from="center_north" to="north_center" /><connection from="center_south" to="south_center" /></connections>
