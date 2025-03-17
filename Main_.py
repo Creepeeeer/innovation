@@ -1,3 +1,4 @@
+# %%
 from langchain_community.chat_models import ChatZhipuAI
 from langchain_core.tools import Tool
 from langchain_openai import ChatOpenAI
@@ -209,11 +210,14 @@ Input = template_2 + Input
 ans = agent_2.invoke(Input)
 
 print(ans)
-
+# %%
 print(ans['output'])
+# %%
 ins = f"""你现在已经节点信息你需要根据这些信息重新生成节点 节点信息{ans['output']}"""
-print(ins)
+nodeinfo = ans['output']
+# %%
 agent.invoke(ins)
+# %%
 chat_3 = ChatOpenAI(
     model='deepseek-reasoner',
     openai_api_key="sk-585be5c642e74ca0b11d9e6547a1084d",
@@ -255,7 +259,7 @@ chat_4 = ChatOpenAI(
     openai_api_base='https://api.deepseek.com',
     max_tokens=4096
 )
-
+edgeinfo = ans['output']
 template_4 = f"""你会接受边连接的信息{ans['output']}，根据这些信息生成边"""
 agent_4 = initialize_agent(
     tools,
@@ -265,3 +269,20 @@ agent_4 = initialize_agent(
     handle_parsing_errors=True
 )
 ans = agent_4.invoke(template_4)
+# %%
+
+ins = f"""
+你接收到了边的连接信息{edgeinfo}，用户的输入{usrinput}，节点信息{nodeinfo}，你需要根据这些信息
+生成边与边连接的信息，from 是起始边，to是终止边，
+边之间的连接要满足用户的输入，你只需要返回边的连接信息，而不是生成边之间的连接
+
+"""
+
+ans = agent_2.invoke(ins)
+# %%
+connectinfo = ans['output']
+print(connectinfo)
+# %%
+ins = f"""你接收了边的连接信息{connectinfo}，现在你需要根据边的连接信息调用对应的工具"""
+ans = agent_4.invoke(ins)
+# %%
