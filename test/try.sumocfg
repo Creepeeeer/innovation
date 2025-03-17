@@ -1,9 +1,3 @@
 <?xml version='1.0' encoding='utf-8'?>
 <configuration>
-
-
-    <time>
-        <begin value="0" />
-        <end value="1200" />
-    </time>
-<input><net-file value="try.net.xml" /><route-files value="try.rou.xml" /><additional-files value="try.add.xml" /></input></configuration>
+<input><net-file value="try.net.xml" /><route-files value="try.rou.xml" /><additional-files value="try.add.xml" /></input><time begin="0" end="1000" /></configuration>
