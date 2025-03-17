@@ -228,7 +228,11 @@ def generate_connection(ins):
     logging.info('Connection generated.')
     return "Connection generated successfully."
 
-GENERATE_CONNECTION='''参数from_edge是起点边，to_edge是终点边，file是连接文件地址,作用是在连接文件中生成连接'''
+GENERATE_CONNECTION='''参数from_edge是起点边，to_edge是终点边，file是连接文件地址,作用是在连接文件中生成连接
+注意！！
+1.连接要有直行，左转，右转的连接，所以你需要调用三次这个函数，分别是直行，左转，右转
+2.并且你需要用 ()将参数包裹起来
+3.并且参数不需要用""包裹，直接传入'''
 
 def generate_net(ins):
     #初始化参数
@@ -269,7 +273,11 @@ def generate_net(ins):
     name="("+name+", "+output_file+")"
     add_net_file(name)
     return "Net generated successfully."
-GENERATE_NET='''参数output_file是生成的net文件地址，node_files是节点文件地址，edge_files是边文件地址，connection_files是连接文件地址，type_files是类型文件地址,作用是生成net文件，并在sumocfg文件中添加net文件'''
+GENERATE_NET='''参数output_file是生成的net文件地址，node_files是节点文件地址，edge_files是边文件地址，connection_files是连接文件地址，type_files是类型文件地址,作用是生成net文件，并在sumocfg文件中添加net文件
+注意！！
+1.你需要用 ()将参数包裹起来
+2.并且参数不需要用""包裹，直接传入
+3.如果你没有传入参数，那么默认使用test/try.net.xml文件'''
 
 
 def add_route_file(ins):
@@ -307,7 +315,11 @@ def add_route_file(ins):
     with open(output_file_path, 'wb') as f:  # 使用 'wb' 模式打开文件
         tree.write(f, encoding='utf-8', xml_declaration=True)
 
-ADD_ROUTE_FILES='''参数config_file_path是sumocfg文件地址，route_file_value是route文件名称,作用是在sumocfg文件中添加route文件'''
+ADD_ROUTE_FILES='''参数config_file_path是sumocfg文件地址，route_file_value是route文件名称,作用是在sumocfg文件中添加route文件
+注意！！
+1.你需要用 ()将参数包裹起来
+2.并且参数不需要用""包裹，直接传入
+'''
 
 def generate_route(ins):
     #初始化参数
@@ -360,7 +372,11 @@ def generate_route(ins):
     logging.info('Route generated.')
     return "Route generated successfully."
 
-GENERATE_ROUTE='''参数id是路由名称，edges是边名称，color是颜色，repeat是重复次数，file是路由文件地址,作用是在路由文件中生成路由'''
+GENERATE_ROUTE='''参数id是路由名称，edges是边名称，color是颜色，repeat是重复次数，file是路由文件地址,作用是在路由文件中生成路由
+注意！！
+1.你需要用 ()将参数包裹起来
+2.并且参数不需要用""包裹，直接传入
+3.edges是边名称，每条边空格分隔，需要保证符合connect的规定'''
 
 
 def generate_vehicle(ins):
@@ -425,7 +441,11 @@ def generate_vehicle(ins):
     logging.info('Vehicle generated.')
     return "Vehicle generated successfully."
 
-GENERATE_VEHICLE='''参数id是车辆名称，route是路由名称，depart是出发时间，color是颜色，file是路由文件地址,作用是在路由文件中生成车辆'''
+GENERATE_VEHICLE='''参数id是车辆名称，route是路由名称，depart是出发时间，color是颜色，file是路由文件地址,作用是在路由文件中生成车辆
+注意！！
+1.你需要用 ()将参数包裹起来
+2.并且参数不需要用""包裹，直接传入
+'''
 
 
 def generate_flow(ins):
@@ -485,7 +505,11 @@ def generate_flow(ins):
     logging.info('Flow generated.')
     return "Flow generated successfully."
 
-GENERATE_FLOW='''参数id是流名称，from_edge是起点边，to_edge是终点边，begin是开始时间，end是结束时间，vehsPerHour是每小时车辆数，file是路由文件地址,作用是在路由文件中生成流'''
+GENERATE_FLOW='''参数id是流名称，from_edge是起点边，to_edge是终点边，begin是开始时间，end是结束时间，vehsPerHour是每小时车辆数，file是路由文件地址,作用是在路由文件中生成流
+注意！！
+1.你需要用 ()将参数包裹起来
+2.并且参数不需要用""包裹，直接传入
+'''
 
 def generate_vtype(ins):
     #初始化参数
@@ -531,7 +555,11 @@ def generate_vtype(ins):
     logging.info('Vtype generated.')
     return "Vtype generated successfully."
 
-GENERATE_VTYPE='''参数id是流名称，from_edge是起点边，to_edge是终点边，begin是开始时间，end是结束时间，vehsPerHour是每小时车辆数，file是路由文件地址,作用是在路由文件中生成流'''
+GENERATE_VTYPE='''参数id是流名称，from_edge是起点边，to_edge是终点边，begin是开始时间，end是结束时间，vehsPerHour是每小时车辆数，file是路由文件地址,作用是在路由文件中生成流
+注意！！
+1.你需要用 ()将参数包裹起来
+2.并且参数不需要用""包裹，直接传入
+'''
 
 def add_add_file(ins):
 
@@ -567,7 +595,10 @@ def add_add_file(ins):
     with open(output_file_path, 'wb') as f:  # 使用 'wb' 模式打开文件
         tree.write(f, encoding='utf-8', xml_declaration=True)
 
-ADD_ADD_FILES='''参数config_file_path是sumocfg文件地址，add_file_value是add文件名称,作用是在sumocfg文件中添加add文件'''
+ADD_ADD_FILES='''参数config_file_path是sumocfg文件地址，add_file_value是add文件名称,作用是在sumocfg文件中添加add文件
+注意！！
+1.你需要用 ()将参数包裹起来
+2.并且参数不需要用""包裹，直接传入'''
 
 def generate_traffic_light(ins):
     #初始化参数
@@ -619,7 +650,11 @@ def generate_traffic_light(ins):
     logging.info('Traffic light generated.')
     return "Traffic light generated successfully."
 
-GENERATE_TRAFFIC_LIGHT='''参数id是交通灯名称，type是交通灯类型，offset是偏移量，file是add文件地址,作用是在add文件中生成交通灯'''
+GENERATE_TRAFFIC_LIGHT='''参数id是交通灯名称，type是交通灯类型，offset是偏移量，file是add文件地址,作用是在add文件中生成交通灯
+注意！！
+1.你需要用 ()将参数包裹起来
+2.并且参数不需要用""包裹，直接传入
+'''
 
 def generate_bus_stop(ins):
     #初始化参数
@@ -666,7 +701,10 @@ def generate_bus_stop(ins):
     logging.info('Bus stop generated.')
     return "Bus stop generated successfully."
 
-GENERATE_BUS_STOP='''参数id是车站名称，edge是边名称，startPos是起始位置，endPos是结束位置，file是add文件地址,作用是在add文件中生成车站'''
+GENERATE_BUS_STOP='''参数id是车站名称，edge是边名称，startPos是起始位置，endPos是结束位置，file是add文件地址,作用是在add文件中生成车站
+注意！！
+1.你需要用 ()将参数包裹起来
+2.并且参数不需要用""包裹，直接传入'''
 
 
 
