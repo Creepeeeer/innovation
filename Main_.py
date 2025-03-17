@@ -3,7 +3,8 @@ from langchain_community.chat_models import ChatZhipuAI
 from langchain_core.tools import Tool
 from langchain_openai import ChatOpenAI
 
-from Tools import ReadJson_1, generate_edge, generate_connection, generate_net, add_route_file, generate_route
+from Tools import ReadJson_1, generate_edge, generate_connection, generate_net, add_route_file, generate_route, \
+    generate_flow, generate_vtype, add_add_file, generate_traffic_light, generate_bus_stop, generate_sumocfg
 
 chat = ChatOpenAI(
     model='deepseek-chat',
@@ -118,6 +119,18 @@ generate_route_tool = Tool.from_function(func=generate_route, name='生成route�
 generate_vehicle_tool = Tool.from_function(func=Tools.generate_vehicle, name='生成vehicle文件',
                                            description=Tools.GENERATE_VEHICLE)
 
+generate_flow_tool = Tool.from_function(func=generate_flow, name='生成flow文件', description=Tools.GENERATE_FLOW)
+generate_vtype_tool = Tool.from_function(func=generate_vtype, name='生成vtype文件', description=Tools.GENERATE_VTYPE)
+add_add_file_tool = Tool.from_function(func=add_add_file, name='添加add文件', description=Tools.ADD_ADD_FILES)
+generate_traffic_light_tool = Tool.from_function(func=generate_traffic_light, name='生成traffic_light文件',
+                                                    description=Tools.GENERATE_TRAFFIC_LIGHT)
+generate_bus_stop_tool = Tool.from_function(func=generate_bus_stop, name='生成bus_stop文件',
+                                                    description=Tools.GENERATE_BUS_STOP)
+start_sumo_gui_tool = Tool.from_function(func=Tools.start_sumo_gui, name='启动sumo_gui', description=Tools.START_SUMO_GUI)
+generate_sumocfg_tool = Tool.from_function(func=generate_sumocfg, name='生成sumocfg文件', description=Tools.GENERATE_SUMOCFG)
+
+
+
 tools.append(add_net_file_tool)
 tools.append(generate_node_tool)
 tools.append(generate_edge_tool)
@@ -126,6 +139,14 @@ tools.append(generate_net_tool)
 tools.append(add_route_file_tool)
 tools.append(generate_route_tool)
 tools.append(generate_vehicle_tool)
+tools.append(generate_flow_tool)
+tools.append(generate_vtype_tool)
+tools.append(add_add_file_tool)
+tools.append(generate_traffic_light_tool)
+tools.append(generate_bus_stop_tool)
+tools.append(start_sumo_gui_tool)
+tools.append(generate_sumocfg_tool)
+
 
 agent = initialize_agent(
 
