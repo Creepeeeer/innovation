@@ -371,7 +371,8 @@ GENERATE_ROUTE='''参数id是路由名称，edges是边名称，file是路由文
 1.你需要用 ()将参数包裹起来
 2.并且参数不需要用""包裹，直接传入
 3.edges是一条路由中经过的所有边，你需要用空格分开，按照经过的顺序来传入，如edge1 edge2 edge3 edge4意味着这条
-路由的路线是从edge1到edge2再到edge3最后到edge4，你需要确保你传入的边是连通的，也就是边与边之间是在connect文件中连接的'''
+路由的路线是从edge1到edge2再到edge3最后到edge4，你需要确保你传入的边是连通的，也就是边与边之间是在connect文件中连接的
+如(route1,edge1 edge2 edge3 edge4)'''
 
 
 def generate_vehicle(ins):
