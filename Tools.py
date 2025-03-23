@@ -280,8 +280,7 @@ def add_route_file(ins):
     config_file_path='test/try.sumocfg'
 
     #参数处理
-    inputs=ins[1:-1]
-    inputs=inputs.split(", ")
+
     # config_file_path=inputs[0]
     # route_file_value=inputs[1]
 

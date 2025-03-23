@@ -5,14 +5,14 @@ from langchain_openai import ChatOpenAI
 
 from Tools import ReadJson_1, generate_edge, generate_connection, generate_net, add_route_file, generate_route, \
     generate_flow, generate_vtype, add_add_file, generate_traffic_light, generate_bus_stop, generate_sumocfg
-
+import Tools
+Tools.add_route_file(4)
 chat = ChatOpenAI(
     model='deepseek-chat',
     openai_api_key="sk-585be5c642e74ca0b11d9e6547a1084d",
     openai_api_base='https://api.deepseek.com',
     max_tokens=1024
 )
-
 # 填写您自己的APIKey
 
 
