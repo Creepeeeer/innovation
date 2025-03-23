@@ -367,11 +367,12 @@ def generate_route(ins):
     logging.info('Route generated.')
     return "Route generated successfully."
 
-GENERATE_ROUTE='''参数id是路由名称，edges是边名称，color是颜色，repeat是重复次数，file是路由文件地址,作用是在路由文件中生成路由
+GENERATE_ROUTE='''参数id是路由名称，edges是边名称，file是路由文件地址,作用是在路由文件中生成路由
 注意！！
 1.你需要用 ()将参数包裹起来
 2.并且参数不需要用""包裹，直接传入
-3.edges是边名称，每条边空格分隔，需要保证符合connect的规定'''
+3.edges是一条路由中经过的所有边，你需要用空格分开，按照经过的顺序来传入，如edge1 edge2 edge3 edge4意味着这条
+路由的路线是从edge1到edge2再到edge3最后到edge4'''
 
 
 def generate_vehicle(ins):
@@ -440,6 +441,8 @@ GENERATE_VEHICLE='''参数id是车辆名称，route是路由名称，depart是�
 注意！！
 1.你需要用 ()将参数包裹起来
 2.并且参数不需要用""包裹，直接传入
+3.你需要指定车辆的路由，也就是车辆的行驶路线，你需要传入路由的名称
+4.你需要指定车辆的出发时间，你需要传入一个数字，代表出发时间
 '''
 
 
@@ -504,6 +507,8 @@ GENERATE_FLOW='''参数id是流名称，from_edge是起点边，to_edge是终点
 注意！！
 1.你需要用 ()将参数包裹起来
 2.并且参数不需要用""包裹，直接传入
+3.你需要指定车流的起点和终点，这个车流中的所有车辆，都会从起点边行驶到终点边
+4.你需要指定车流的开始时间和结束时间，你需要传入两个数字，代表第一辆车的出发时间和最后一辆车结束时间
 '''
 
 def generate_vtype(ins):
@@ -550,10 +555,12 @@ def generate_vtype(ins):
     logging.info('Vtype generated.')
     return "Vtype generated successfully."
 
-GENERATE_VTYPE='''参数id是流名称，from_edge是起点边，to_edge是终点边，begin是开始时间，end是结束时间，vehsPerHour是每小时车辆数，file是路由文件地址,作用是在路由文件中生成流
+GENERATE_VTYPE='''参数id是车辆类型名称，vClass是车辆类型，file是路由文件地址,作用是在路由文件中生成车辆类型
 注意！！
 1.你需要用 ()将参数包裹起来
 2.并且参数不需要用""包裹，直接传入
+3.车辆类型有很多种，你需要根据你的需求来定义车辆类型，比如小车，大车，自行车，公交车等等
+4.你需要传入车辆类型的名称和车辆类型的具体类型，分别是id和vClass
 '''
 
 def add_add_file(ins):
@@ -598,7 +605,8 @@ def add_add_file(ins):
 ADD_ADD_FILES='''参数config_file_path是sumocfg文件地址，add_file_value是add文件名称,作用是在sumocfg文件中添加add文件
 注意！！
 1.你需要用 ()将参数包裹起来
-2.并且参数不需要用""包裹，直接传入'''
+2.并且参数不需要用""包裹，直接传入
+3.如果你没有传入参数，那么默认使用test/try.add.xml文件'''
 
 def generate_traffic_light(ins):
     #初始化参数
@@ -654,6 +662,8 @@ GENERATE_TRAFFIC_LIGHT='''参数id是交通灯名称，type是交通灯类型，
 注意！！
 1.你需要用 ()将参数包裹起来
 2.并且参数不需要用""包裹，直接传入
+3.你需要指定交通灯的类型，一般默认static
+4.你需要指定交通灯的偏移量，你需要传入一个数字，代表偏移量，一般都是0
 '''
 
 def generate_bus_stop(ins):
@@ -704,7 +714,10 @@ def generate_bus_stop(ins):
 GENERATE_BUS_STOP='''参数id是车站名称，edge是边名称，startPos是起始位置，endPos是结束位置，file是add文件地址,作用是在add文件中生成车站
 注意！！
 1.你需要用 ()将参数包裹起来
-2.并且参数不需要用""包裹，直接传入'''
+2.并且参数不需要用""包裹，直接传入
+3.你需要指定车站的位置，你需要传入边的名称，表面车站会在这个边上，并且你需要传入起始位置和结束位置，表示车站在
+这条边上的位置与长度
+'''
 
 
 
@@ -783,7 +796,8 @@ START_SUMO_GUI='''参数sumo_config是sumocfg文件地址,作用是启动sumo-gu
 注意！！
 1.你需要用 ()将参数包裹起来
 2.并且参数不需要用""包裹，直接传入
-3.如果你没有传入参数，那么默认使用test/try.sumocfg文件'''
+3.如果你没有传入参数，那么默认使用test/try.sumocfg文件
+'''
 
 def generate_sumocfg(ins):
     #初始化参数
