@@ -317,7 +317,6 @@ ADD_ROUTE_FILES='''参数config_file_path是sumocfg文件名称，route_file_val
 
 def generate_route(ins):
     #初始化参数
-    color='1,1,0'
     repeat='0'
     file='test/try.rou.xml'
 
@@ -326,12 +325,8 @@ def generate_route(ins):
     inputs=inputs.split(", ")
     id=inputs[0]
     edges=inputs[1]
-    if len(inputs)>2:
-        color=inputs[2]
-    if len(inputs)>3:
-        repeat=inputs[3]
-    # if len(inputs)>4:
-    #     file=inputs[4]
+    # if len(inputs)>2:
+    #     file=inputs[2]
 
     #确保文件存在,不存在则创建,并写入<routes>标签
     if not os.path.exists(file):
@@ -354,9 +349,7 @@ def generate_route(ins):
     #生成route
     route_element = ET.SubElement(root, 'route')
     route_element.set('id', id)
-    route_element.set('color', color)
     route_element.set('edges', edges)
-    route_element.set('repeat', repeat)
 
     #写入修改后的XML到新文件中（或者覆盖原文件）
     output_file_path = file
@@ -366,7 +359,7 @@ def generate_route(ins):
     logging.info('Route generated.')
     return "Route generated successfully."
 
-GENERATE_ROUTE='''参数id是路由名称，edges是边名称，file是路由文件地址,作用是在路由文件中生成路由
+GENERATE_ROUTE='''参数id是路由名称，edges是边名称，作用是在路由文件中生成路由
 注意！！
 1.你需要用 ()将参数包裹起来
 2.并且参数不需要用""包裹，直接传入
