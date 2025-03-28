@@ -440,6 +440,7 @@ GENERATE_VEHICLE='''参数id是车辆名称，route是路由名称，depart是�
 2.并且参数不需要用""包裹，直接传入
 3.你需要指定车辆的路由，也就是车辆的行驶路线，你需要传入路由的名称
 4.你需要指定车辆的出发时间，你需要传入一个数字，代表出发时间
+例如参数的传入可以是(vehicle2, route2)，具体的参数根据你的需求来传入
 '''
 
 
@@ -784,6 +785,7 @@ def start_sumo_gui(ins):
     #参数处理
     inputs=ins[1:-1]
     inputs=inputs.split(", ")
+  
     # if len(inputs)>0:
     #     sumo_config=inputs[0]
     sumo_sim = Sim(sumo_config)
@@ -906,12 +908,15 @@ if __name__ == '__main__':
     # generate_connection("(edge8, edge2)")
     # generate_connection("(edge8, edge3)")
 
-    aas = generate_net("(test/try.net.xml, test/try.nod.xml, test/try.edg.xml, test/try.con.xml)")
-    print('=-----='+aas)
+    # aas = generate_net("(test/try.net.xml, test/try.nod.xml, test/try.edg.xml, test/try.con.xml)")
+    # print('=-----='+aas)
     # generate_route("(route1, edge5 edge2)")
     # generate_route("(route2, edge5 edge3)")
     # generate_route("(route3, edge5 edge4)")
     # generate_route("(route4, edge8 edge1)")
+
+
+
     # generate_vtype("(BUS, bus)")
     # generate_vehicle("(vehicle2, route2)")
     # generate_vehicle("(vehicle3, route3)")
@@ -921,5 +926,5 @@ if __name__ == '__main__':
     # generate_traffic_light("(node1, static)")
     # generate_bus_stop("(stop1, edge5, 50, 70)")
     # generate_vehicle("(vehicle1, route1, BUS, stop1)")
-    # start_sumo_gui("(test/try.sumocfg)")
+    start_sumo_gui("(test/try.sumocfg)")
     print("done")
