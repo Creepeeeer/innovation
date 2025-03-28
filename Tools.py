@@ -263,8 +263,9 @@ def generate_net(ins):
     command+=' --output-file='+output_file
     res=os.popen(command)
     str=res.read()
-    if str[:5]=='Error':
-        return str
+    print(str[:7])
+    if str[:7]!='Success':
+        return str[:7]
     logging.info('Net generated.')
     name='test/try.sumocfg'
     name="("+name+", "+output_file+")"
