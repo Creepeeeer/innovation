@@ -265,12 +265,12 @@ def generate_net(ins):
     str=res.read()
     print(str[:7])
     if str[:7]!='Success':
-        return str[:7]
+        return "Error"
     logging.info('Net generated.')
     name='test/try.sumocfg'
     name="("+name+", "+output_file+")"
     add_net_file(name)
-    return "Net generated successfully."
+    return "Success"
 GENERATE_NET='''参数output_file是生成的net文件地址，node_files是节点文件地址，edge_files是边文件地址，connection_files是连接文件地址，type_files是类型文件地址,作用是生成net文件，并在sumocfg文件中添加net文件
 注意！！
 1.你需要用 ()将参数包裹起来
