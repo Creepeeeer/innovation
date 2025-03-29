@@ -1,3 +1,3 @@
 <?xml version='1.0' encoding='utf-8'?>
 <nodes>
-<node id="node_1" x="0" y="0" type="priority)" /><node id="node_2" x="200" y="0" type="priority)" /><node id="node_3" x="400" y="0" type="priority)" /><node id="node_4" x="0" y="200" type="priority)" /><node id="node_5" x="200" y="200" type="priority)" /><node id="node_6" x="400" y="200" type="priority)" /><node id="node_7" x="0" y="400" type="priority)" /><node id="node_8" x="200" y="400" type="priority)" /><node id="node_9" x="400" y="400" type="priority)" /></nodes>
+<node id="node_1" x="0" y="0" type="priority)&#10;&#10;Action: 生成节点&#10;Action Input: (node_2" /></nodes>
