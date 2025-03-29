@@ -1,3 +1,3 @@
 <?xml version='1.0' encoding='utf-8'?>
 <routes>
-<route id="route1" edges="edge_1_2 edge_2_4 edge_4_3 edge_3_6" /></routes>
+<route id="route1" edges="edge_1_2 edge_2_3 edge_3_2 edge_2_1" /><route id="route2" edges="edge_4_5 edge_5_6 edge_6_5 edge_5_4" /><route id="route3" edges="edge_7_8 edge_8_9 edge_9_8 edge_8_7" /><vType id="BUS" vClass="bus" /><vType id="BUS" vClass="bus" /><vehicle id="vehicle1" route="route1" depart="vehicle_file.xml" color="1,1,0" type="0"><stop busStop="red" duration="20" /></vehicle><flow id="flow1" from="edge1" to="edge5" begin="0" end="3600" vehsPerHour="600" /></routes>
