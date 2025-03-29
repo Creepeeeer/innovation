@@ -861,6 +861,14 @@ CLEAR_FILE='''参数file是文件地址,作用是删除你指定的文件
 2.并且参数不需要用""包裹，直接传入'''
 
 
+
+
+def ReadFile(file):
+    with open(file, 'r') as f:
+        return f.read()
+
+
+
 if __name__ == '__main__':
     # clear_file("(test/try.net.xml)")
     # clear_file("(test/try.nod.xml)")
@@ -898,7 +906,8 @@ if __name__ == '__main__':
     # generate_connection("(edge8, edge2)")
     # generate_connection("(edge8, edge3)")
 
-    # generate_net("(test/try.net.xml, test/try.nod.xml, test/try.edg.xml, test/try.con.xml)")
+    aas = generate_net("(test/try.net.xml, test/try.nod.xml, test/try.edg.xml, test/try.con.xml)")
+    print('=-----='+aas)
     # generate_route("(route1, edge5 edge2)")
     # generate_route("(route2, edge5 edge3)")
     # generate_route("(route3, edge5 edge4)")
@@ -912,5 +921,5 @@ if __name__ == '__main__':
     # generate_traffic_light("(node1, static)")
     # generate_bus_stop("(stop1, edge5, 50, 70)")
     # generate_vehicle("(vehicle1, route1, BUS, stop1)")
-    start_sumo_gui("(test/try.sumocfg)")
+    # start_sumo_gui("(test/try.sumocfg)")
     print("done")
