@@ -434,7 +434,7 @@ def generate_vehicle(ins):
     logging.info('Vehicle generated.')
     return "Vehicle generated successfully."
 
-GENERATE_VEHICLE='''参数id是车辆名称，route是路由名称，depart是出发时间，color是颜色，file是路由文件地址,作用是在路由文件中生成车辆
+GENERATE_VEHICLE='''参数id是车辆名称，route是路由名称
 注意！！
 1.你需要用 ()将参数包裹起来
 2.并且参数不需要用""包裹，直接传入
