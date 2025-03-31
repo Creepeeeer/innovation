@@ -1,0 +1,3 @@
+<?xml version='1.0' encoding='utf-8'?>
+<connections>
+<connection from="edge_5_1" to="edge_1_2" /><connection from="edge_5_1" to="edge_1_2" /><connection from="edge_5_1" to="edge_1_2" /><connection from="edge_5_1" to="edge_1_3" /><connection from="edge_5_1" to="edge_1_6" /><connection from="edge_6_1" to="edge_1_2" /><connection from="edge_6_1" to="edge_1_3" /><connection from="edge_6_1" to="edge_1_5" /><connection from="edge_2_1" to="edge_1_3" /><connection from="edge_2_1" to="edge_1_5" /><connection from="edge_2_1" to="edge_1_6" /><connection from="edge_3_1" to="edge_1_2" /><connection from="edge_3_1" to="edge_1_5" /><connection from="edge_3_1" to="edge_1_6" /><connection from="edge_1_2" to="edge_2_4" /></connections>
