@@ -269,7 +269,7 @@ def generate_route(ins):
     logging.info('Route generated.')
     return "Route generated successfully."
 GENERATE_ROUTE = '''参数id是路由名称，edges是边名称，作用是在路由文件中生成路由
-注意！！
+注意！！命名route时你需要考虑你自己曾经的输入检查不能重复
 1.你需要用 ()将参数包裹起来
 2.并且参数不需要用""包裹，直接传入
 3.edges是一条路由中经过的所有边，你需要用空格分开，按照经过的顺序来传入，如edge1 edge2 edge3 edge4意味着这条

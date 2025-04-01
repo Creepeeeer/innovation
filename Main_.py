@@ -250,7 +250,8 @@ while res == "Error":
     # print(edgeinfo)
     ans = agent_2.invoke(ins)
     connectinfo = ans['output']
-    ins = f"""你接收了边的连接信息{connectinfo}，现在你需要根据边的连接信息调用对应的工具"""
+    ins = f"""你接收了边的连接信息{connectinfo}，现在你需要根据边的连接信息调用对应的工具
+你需要比对{edgeinfo}中，如果没有在{edgeinfo}中的边，你就不能生成这个边的连接，你需要保证边与边的连接中的，from边（起点边）与to边（终点边）都是存在的，都是可以在{edgeinfo}查到的，不允许出现不存在的边"""
     ans = agent_4.invoke(ins)
     res = Tools.generate_net("asdasd")
 ins = f"""你现在获得了边与边之间的连接信息{connectinfo}，你需要根据这些信息生成路由，也就是路线，路线不用太长，
@@ -258,7 +259,8 @@ ins = f"""你现在获得了边与边之间的连接信息{connectinfo}，你需
 请确保参数输入符合用户的需求,逗号后面要有空格,请确保rou里的每条的边都是存在的，且是可以在{edgeinfo}查到的，例如如果edgeinfo里面只有edge_4_7，那么你就不能生成edge_7_4的路线，这是不可以的，
 或者没有edge_4_7，你就不能生成edge_4_7的路线，这是不可以的，你需要保证路由之间的id是唯一的，不允许重复
 ，不允许出现不存在的边,比如只有edge_4_7,却给出了edge_7_4的路线，这是不可以的。你需要保证路由之间的id是唯一的，不允许重复
-例如route1。。。。route1是不允许的，因为这样会导致重复，所以此请况下要route2等"""
+例如route1...而再生成route1是不允许的，因为这样会导致重复，所以此请况下要route2等
+所以在命名route时你需要考虑你自己曾经的输入检查不能重复"""
 ans = agent_2.invoke(ins)
 from langchain_community.chat_models import ChatZhipuAI
 from langchain_core.tools import Tool
