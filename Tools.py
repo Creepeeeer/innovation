@@ -52,7 +52,7 @@ def generate_node(ins):
     # 初始化参数
     x = y = 0
     type = 'priority'
-    file = 'test/try.nod.xml'
+    file = 'output/try.nod.xml'
     # 参数处理
     inputs = ins[1:-1]
     inputs = inputs.split(", ")
@@ -93,7 +93,7 @@ def generate_edge(ins):
     to_node = 0
     line_num = 0
     speed = '13.9'
-    file = 'test/try.edg.xml'
+    file = 'output/try.edg.xml'
     # 参数处理
     inputs = ins[1:-1]
     inputs = inputs.split(", ")
@@ -138,7 +138,7 @@ GENERATE_EDGE = '''参数id是边名称，from_node是起点节点，to_node是�
 注意：禁止混合输出步骤描述和最终答案！'''
 def generate_connection(ins):
     # 初始化参数
-    file = 'test/try.con.xml'
+    file = 'output/try.con.xml'
     # 参数处理
     inputs = ins[1:-1]
     inputs = inputs.split(", ")
@@ -172,10 +172,10 @@ GENERATE_CONNECTION = '''参数from_edge是起点边，to_edge是终点边，fil
 3.并且参数不需要用""包裹，直接传入'''
 def generate_net(ins):
     # 初始化参数
-    output_file = 'test/try.net.xml'
-    node_files = 'test/try.nod.xml'
-    edge_files = 'test/try.edg.xml'
-    connection_files = 'test/try.con.xml'
+    output_file = 'output/try.net.xml'
+    node_files = 'output/try.nod.xml'
+    edge_files = 'output/try.edg.xml'
+    connection_files = 'output/try.con.xml'
     type_files = 'none'
     command = 'netconvert'
     if node_files != 'none':
@@ -191,12 +191,12 @@ def generate_net(ins):
     str = res.read()
     print(str[:7])
     if str[:7] != 'Success':
-        return "Error"
+        return str
     logging.info('Net generated.')
-    name = 'test/try.sumocfg'
+    name = 'output/try.sumocfg'
     name = "(" + name + ", " + output_file + ")"
     add_net_file(name)
-    return "Success"
+    return "OK"
 GENERATE_NET = '''参数output_file是生成的net文件地址，node_files是节点文件地址，edge_files是边文件地址，connection_files是连接文件地址，type_files是类型文件地址,作用是生成net文件，并在sumocfg文件中添加net文件
 注意！！
 1.你需要用 ()将参数包裹起来
@@ -204,8 +204,8 @@ GENERATE_NET = '''参数output_file是生成的net文件地址，node_files是�
 3.如果你没有传入参数，那么默认使用test/try.net.xml文件'''
 def add_route_file(ins):
     # 初始化参数
-    route_file_value = 'test/try.rou.xml'
-    config_file_path = 'test/try.sumocfg'
+    route_file_value = 'output/try.rou.xml'
+    config_file_path = 'output/try.sumocfg'
     # 参数处理
     # config_file_path=inputs[0]
     # route_file_value=inputs[1]
@@ -236,19 +236,21 @@ ADD_ROUTE_FILES = '''参数config_file_path是sumocfg文件名称，route_file_v
 def generate_route(ins):
     # 初始化参数
     repeat = '0'
-    file = 'test/try.rou.xml'
+    file = 'output/try.rou.xml'
     # 参数处理
     inputs = ins[1:-1]
     inputs = inputs.split(", ")
     id = inputs[0]
     edges = inputs[1]
+    if edges[-1]==')':
+        edges=edges[:-1]
     # if len(inputs)>2:
     #     file=inputs[2]
     # 确保文件存在,不存在则创建,并写入<routes>标签
     if not os.path.exists(file):
         with open(file, 'w') as f:
             f.write('<routes>\n</routes>')
-            name = 'test/try.sumocfg'
+            name = 'output/try.sumocfg'
             name = "(" + name + ", " + file + ")"
             add_route_file(name)
             pass
@@ -270,6 +272,8 @@ def generate_route(ins):
     return "Route generated successfully."
 GENERATE_ROUTE = '''参数id是路由名称，edges是边名称，作用是在路由文件中生成路由
 注意！！命名route时你需要考虑你自己曾经的输入检查不能重复
+例如你需要查询自己之前的参数传递，如果包含了id 为route1，那么你接下来都不可以再使用route1作为id
+你必须要使用route2或者其他的id，否则会报错，必须保证id的唯一性
 1.你需要用 ()将参数包裹起来
 2.并且参数不需要用""包裹，直接传入
 3.edges是一条路由中经过的所有边，你需要用空格分开，按照经过的顺序来传入，如edge1 edge2 edge3 edge4意味着这条
@@ -281,7 +285,7 @@ def generate_vehicle(ins):
     stop = 'none'
     depart = '0'
     color = '1,1,0'
-    file = 'test/try.rou.xml'
+    file = 'output/try.rou.xml'
     # 参数处理
     inputs = ins[1:-1]
     inputs = inputs.split(", ")
@@ -301,7 +305,7 @@ def generate_vehicle(ins):
     if not os.path.exists(file):
         with open(file, 'w') as f:
             f.write('<routes>\n</routes>')
-            name = 'test/try.sumocfg'
+            name = 'output/try.sumocfg'
             name = "(" + name + "," + file + ")"
             add_route_file(name)
             pass
@@ -341,7 +345,7 @@ def generate_flow(ins):
     begin = '0'
     end = '1000'
     vehsPerHour = '300'
-    file = 'test/try.rou.xml'
+    file = 'output/try.rou.xml'
     # 参数处理
     inputs = ins[1:-1]
     inputs = inputs.split(", ")
@@ -360,7 +364,7 @@ def generate_flow(ins):
     if not os.path.exists(file):
         with open(file, 'w') as f:
             f.write('<routes>\n</routes>')
-            name = 'test/try.sumocfg'
+            name = 'output/try.sumocfg'
             name = "(" + name + "," + file + ")"
             add_route_file(name)
             pass
@@ -394,7 +398,7 @@ GENERATE_FLOW = '''参数id是流名称，from_edge是起点边，to_edge是终�
 '''
 def generate_vtype(ins):
     # 初始化参数
-    file = 'test/try.rou.xml'
+    file = 'output/try.rou.xml'
     # 参数处理
     inputs = ins[1:-1]
     inputs = inputs.split(", ")
@@ -406,7 +410,7 @@ def generate_vtype(ins):
     if not os.path.exists(file):
         with open(file, 'w') as f:
             f.write('<routes>\n</routes>')
-            name = 'test/try.sumocfg'
+            name = 'output/try.sumocfg'
             name = "(" + name + "," + file + ")"
             add_route_file(name)
             pass
@@ -435,8 +439,8 @@ GENERATE_VTYPE = '''参数id是车辆类型名称，vClass是车辆类型，file
 '''
 def add_add_file(ins):
     # 初始化参数
-    config_file_path = 'test/try.sumocfg'
-    add_file_value = 'test/try.add.xml'
+    config_file_path = 'output/try.sumocfg'
+    add_file_value = 'output/try.add.xml'
     # 参数处理
     inputs = ins[1:-1]
     inputs = inputs.split(", ")
@@ -469,7 +473,7 @@ ADD_ADD_FILES = '''参数config_file_path是sumocfg文件地址，add_file_value
 def generate_traffic_light(ins):
     # 初始化参数
     offset = '0'
-    file = 'test/try.add.xml'
+    file = 'output/try.add.xml'
     # 参数处理
     inputs = ins[1:-1]
     inputs = inputs.split(", ")
@@ -483,7 +487,7 @@ def generate_traffic_light(ins):
     if not os.path.exists(file):
         with open(file, 'w') as f:
             f.write('<additional>\n</additional>')
-            name = 'test/try.sumocfg'
+            name = 'output/try.sumocfg'
             name = "(" + name + ", " + file + ")"
             add_add_file(name)
             pass
@@ -517,7 +521,7 @@ GENERATE_TRAFFIC_LIGHT = '''参数id是交通灯名称，type是交通灯类型�
 '''
 def generate_bus_stop(ins):
     # 初始化参数
-    file = 'test/try.add.xml'
+    file = 'output/try.add.xml'
     # 参数处理
     inputs = ins[1:-1]
     inputs = inputs.split(", ")
@@ -531,7 +535,7 @@ def generate_bus_stop(ins):
     if not os.path.exists(file):
         with open(file, 'w') as f:
             f.write('<additional>\n</additional>')
-            name = 'test/try.sumocfg'
+            name = 'output/try.sumocfg'
             name = "(" + name + "," + file + ")"
             add_add_file(name)
             pass
@@ -542,7 +546,7 @@ def generate_bus_stop(ins):
     if root.tag != 'additional':
         root = ET.Element('additional')
     # 生成bus stop,先获取边上的车道
-    lane = sumolib.net.readNet('test/try.net.xml').getEdge(edge).getLane(0).getID()
+    lane = sumolib.net.readNet('output/try.net.xml').getEdge(edge).getLane(0).getID()
     # 生成bus stop
     bus_stop_element = ET.SubElement(root, 'busStop',
                                      attrib={'id': id, 'lane': lane, 'startPos': startPos, 'endPos': endPos})
@@ -612,7 +616,7 @@ class Sim(object):
         self.close()  # 关闭环境
 def start_sumo_gui(ins):
     # 初始化参数
-    sumo_config = "test/try.sumocfg"
+    sumo_config = "output/try.sumocfg"
     # 参数处理
     inputs = ins[1:-1]
     inputs = inputs.split(", ")
@@ -628,7 +632,7 @@ START_SUMO_GUI = '''参数sumo_config是sumocfg文件地址,作用是启动sumo-
 '''
 def generate_sumocfg(ins):
     # 初始化参数
-    file = 'test/try.sumocfg'
+    file = 'output/try.sumocfg'
     # 参数处理
     inputs = ins[1:-1]
     inputs = inputs.split(", ")
@@ -681,14 +685,14 @@ def ReadFile(file):
     with open(file, 'r') as f:
         return f.read()
 if __name__ == '__main__':
-    # clear_file("(test/try.net.xml)")
-    # clear_file("(test/try.nod.xml)")
-    # clear_file("(test/try.edg.xml)")
-    # clear_file("(test/try.con.xml)")
-    # clear_file("(test/try.rou.xml)")
-    # clear_file("(test/try.add.xml)")
-    # clear_file("(test/try.sumocfg)")
-    # generate_sumocfg("(test/try.sumocfg)")
+    # clear_file("(output/try.net.xml)")
+    # clear_file("(output/try.nod.xml)")
+    # clear_file("(output/try.edg.xml)")
+    # clear_file("(output/try.con.xml)")
+    # clear_file("(output/try.rou.xml)")
+    # clear_file("(output/try.add.xml)")
+    # clear_file("(output/try.sumocfg)")
+    # generate_sumocfg("(output/try.sumocfg)")
     # generate_node("(node1, 0, 0, traffic_light)")
     # generate_node("(node2, 100, 0)")
     # generate_node("(node3, 0, 100)")
@@ -716,7 +720,7 @@ if __name__ == '__main__':
     # generate_connection("(edge8, edge1)")
     # generate_connection("(edge8, edge2)")
     # generate_connection("(edge8, edge3)")
-    # aas = generate_net("(test/try.net.xml, test/try.nod.xml, test/try.edg.xml, test/try.con.xml)")
+    # aas = generate_net("(output/try.net.xml, output/try.nod.xml, output/try.edg.xml, output/try.con.xml)")
     # print('=-----='+aas)
     # generate_route("(route1, edge5 edge2)")
     # generate_route("(route2, edge5 edge3)")
@@ -731,5 +735,5 @@ if __name__ == '__main__':
     # generate_traffic_light("(node1, static)")
     # generate_bus_stop("(stop1, edge5, 50, 70)")
     # generate_vehicle("(vehicle1, route1, BUS, stop1)")
-    start_sumo_gui("(test/try.sumocfg)")
+    start_sumo_gui("(output/try.sumocfg)")
     print("done")

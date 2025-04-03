@@ -4,11 +4,11 @@ from langchain_openai import ChatOpenAI
 from Tools import ReadJson_1, generate_edge, generate_connection, generate_net, add_route_file, generate_route, \
     generate_flow, generate_vtype, add_add_file, generate_traffic_light, generate_bus_stop, generate_sumocfg
 import Tools
-Tools.clear_file("(test/try.con.xml)")
-Tools.clear_file("(test/try.edg.xml)")
-Tools.clear_file("(test/try.net.xml)")
-Tools.clear_file("(test/try.nod.xml)")
-Tools.clear_file("(test/try.rou.xml)")
+Tools.clear_file("(output/try.con.xml)")
+Tools.clear_file("(output/try.edg.xml)")
+Tools.clear_file("(output/try.net.xml)")
+Tools.clear_file("(output/try.nod.xml)")
+Tools.clear_file("(output/try.rou.xml)")
 chat = ChatOpenAI(
     model='deepseek-chat',
     openai_api_key="sk-3bd8ada756be4b9b9ae9df26b99a1a45",
@@ -118,14 +118,13 @@ tools.append(generate_bus_stop_tool)
 tools.append(start_sumo_gui_tool)
 tools.append(generate_sumocfg_tool)
 agent = initialize_agent(
-
     tools,
     llm=chat,
     template=template,
     verbose=True,
     handle_parsing_errors=True
 )
-Tools.generate_sumocfg("test/try.sumocfg")
+Tools.generate_sumocfg("output/try.sumocfg")
 ins = """“我打算设计一个交通仿真场景，模拟一个小型城市区域的交通状况。这个区域有一个主要的十字路口，周围有几个次要路口，路口之间的距离大约在200到400米之间。
     每个方向的道路都有两条车道，车辆行驶速度大约在每小时30到50公里之间。"""
 cor = """[template]注意，你不需要生成节点，不需要生成边和连接，你不需要任何多余的操作
@@ -166,7 +165,6 @@ template_2 = """
 一起返回的格式是
 【节点信息】
 nodes:{
-
 node_1:{    
             id:
             x:
@@ -206,7 +204,6 @@ edge_1:{
             numLanes:
             speed:
             }
-
 }
 等等
 """
@@ -238,8 +235,12 @@ agent_4 = initialize_agent(
 )
 ans = agent_4.invoke(template_4)
 res = "Error"
-while res == "Error":
-    Tools.clear_file("(test/try.con.xml)")
+Num=0
+while res != "OK":
+    Num+=1
+    if(Num>5):
+        break
+    Tools.clear_file("(output/try.con.xml)")
     # 生成连接
     ins = f"""
     你接收到了边的连接信息{edgeinfo}，用户的输入{usrinput}，节点信息{nodeinfo}，你需要根据这些信息
@@ -262,10 +263,7 @@ ins = f"""你现在获得了边与边之间的连接信息{connectinfo}，你需
 例如route1...而再生成route1是不允许的，因为这样会导致重复，所以此请况下要route2等
 所以在命名route时你需要考虑你自己曾经的输入检查不能重复"""
 ans = agent_2.invoke(ins)
-from langchain_community.chat_models import ChatZhipuAI
-from langchain_core.tools import Tool
 from langchain_openai import ChatOpenAI
-from sspicon import ASC_REQ_FRAGMENT_SUPPLIED
 import Tools
 chat = ChatOpenAI(
     model='deepseek-chat',
@@ -273,8 +271,8 @@ chat = ChatOpenAI(
     openai_api_base='https://api.deepseek.com',
     max_tokens=1024
 )
-rou_File="test/try.rou.xml"
-edg_File="test/try.edg.xml"
+rou_File= "output/try.rou.xml"
+edg_File= "output/try.edg.xml"
 rouInfo=Tools.ReadFile(rou_File)
 edgInfo=Tools.ReadFile(edg_File)
 from langchain_openai import ChatOpenAI
@@ -287,8 +285,8 @@ chat = ChatOpenAI(
     openai_api_base='https://api.deepseek.com',
     max_tokens=1024
 )
-rou_File="test/try.rou.xml"
-edg_File="test/try.edg.xml"
+rou_File= "output/try.rou.xml"
+edg_File= "output/try.edg.xml"
 rouInfo=Tools.ReadFile(rou_File)
 edgInfo=Tools.ReadFile(edg_File)
 agent = initialize_agent(
@@ -312,7 +310,8 @@ ins=f"""
 名称必须要和sumo的边文件中的名字一致
 """
 ans = agent.run(ins)
-Tools.start_sumo_gui("(test/try.sumocfg)")
+Tools.start_sumo_gui("(output/try.sumocfg)")
+
 agent = initialize_agent(
 
     tools,
@@ -334,4 +333,4 @@ ins=f"""
 列如(flow1, edge5, edge2)，具体的参数根据你的需求来传入
 """
 ans = agent.run(ins)
-Tools.start_sumo_gui("(test/try.sumocfg)")
+Tools.start_sumo_gui("(output/try.sumocfg)")

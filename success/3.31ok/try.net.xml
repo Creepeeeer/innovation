@@ -4,13 +4,13 @@
 <configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
-        <node-files value="test/try.nod.xml"/>
-        <edge-files value="test/try.edg.xml"/>
-        <connection-files value="test/try.con.xml"/>
+        <node-files value="output/try.nod.xml"/>
+        <edge-files value="output/try.edg.xml"/>
+        <connection-files value="output/try.con.xml"/>
     </input>
 
     <output>
-        <output-file value="test/try.net.xml"/>
+        <output-file value="output/try.net.xml"/>
     </output>
 
 </configuration>
