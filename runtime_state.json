@@ -1,0 +1,11 @@
+{
+  "location_name": "北京交通大学",
+  "source_input": "uploaded_images\\BeiJiao.jpg",
+  "prompt_text": "北京交通大学",
+  "source_signature": "1f6e97fbd2096961d02a10aef0b3ba5d",
+  "source_upload_id": "a7f091cc-c4d8-4e3e-ad0f-96beac1db358",
+  "recognition_ready": true,
+  "simulation_started": true,
+  "simulation_message": "仿真已启动",
+  "updated_at": 1776154854
+}

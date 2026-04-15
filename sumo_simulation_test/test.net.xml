@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<net version="1.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,1000.00,1000.00" origBoundary="0.00,0.00,1000.00,1000.00" projParameter="!"/>
+    
+    <edge id="edge1" from="node1" to="node2" priority="3" numLanes="2" speed="13.89"/>
+    <edge id="edge2" from="node2" to="node3" priority="3" numLanes="2" speed="13.89"/>
+    <edge id="edge3" from="node3" to="node4" priority="3" numLanes="2" speed="13.89"/>
+    <edge id="edge4" from="node4" to="node1" priority="3" numLanes="2" speed="13.89"/>
+    
+    <junction id="node1" type="priority" x="100.00" y="100.00" incLanes="edge4_0 edge4_1" intLanes=":node1_0_0 :node1_1_0" shape="90.00,90.00 90.00,110.00 110.00,110.00 110.00,90.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="node2" type="priority" x="900.00" y="100.00" incLanes="edge1_0 edge1_1" intLanes=":node2_0_0 :node2_1_0" shape="890.00,90.00 890.00,110.00 910.00,110.00 910.00,90.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="node3" type="priority" x="900.00" y="900.00" incLanes="edge2_0 edge2_1" intLanes=":node3_0_0 :node3_1_0" shape="890.00,890.00 890.00,910.00 910.00,910.00 910.00,890.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="node4" type="priority" x="100.00" y="900.00" incLanes="edge3_0 edge3_1" intLanes=":node4_0_0 :node4_1_0" shape="90.00,890.00 90.00,910.00 110.00,910.00 110.00,890.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+    </junction>
+    
+    <connection from="edge1" to="edge2" fromLane="0" toLane="0"/>
+    <connection from="edge1" to="edge2" fromLane="1" toLane="1"/>
+    <connection from="edge2" to="edge3" fromLane="0" toLane="0"/>
+    <connection from="edge2" to="edge3" fromLane="1" toLane="1"/>
+    <connection from="edge3" to="edge4" fromLane="0" toLane="0"/>
+    <connection from="edge3" to="edge4" fromLane="1" toLane="1"/>
+    <connection from="edge4" to="edge1" fromLane="0" toLane="0"/>
+    <connection from="edge4" to="edge1" fromLane="1" toLane="1"/>
+</net>
